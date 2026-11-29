@@ -62,6 +62,26 @@ function main()
 		"winter_wood", "Winter Wood", "res/blocks/winter_wood.png",
 		BlockDefinition.new	(	{	hardness = 1.2,	resistance = 2,	sound = "wood",	tool = EBlockTool.Hatchet,	}	)
 	)
+	local winter_wood_slab = registerBlock
+	(
+		"winter_wood_slab", "Winter Wood Slab", "res/blocks/winter_wood.png",
+		BlockDefinition.new	(	{	hardness = 1.2,	resistance = 2,	sound = "wood",	tool = EBlockTool.Hatchet,	lightBlocking = 0,	shape = "slab"	}	)
+	)
+	local winter_wood_stairs = registerBlock
+	(
+		"winter_wood_stairs", "Winter Wood Stairs", "res/blocks/winter_wood.png",
+		BlockDefinition.new	(	{	hardness = 1.2,	resistance = 2,	sound = "wood",	tool = EBlockTool.Hatchet,	lightBlocking = 0,	shape = "stairs"	}	)
+	)
+	local winter_wood_fence = registerBlock
+	(
+		"winter_wood_fence", "Winter Wood Fence", "res/blocks/winter_wood.png",
+		BlockDefinition.new	(	{	hardness = 1.2,	resistance = 2,	sound = "wood",	tool = EBlockTool.Hatchet,	lightBlocking = 0,	shape = "fence"	}	)
+	)
+	local winter_wood_fencegate = registerBlock
+	(
+		"winter_wood_fencegate", "Winter Wood Fence Gate", "res/blocks/winter_wood.png",
+		BlockDefinition.new	(	{	hardness = 1.2,	resistance = 2,	sound = "wood",	tool = EBlockTool.Hatchet,	lightBlocking = 0,	shape = "fence_gate"	}	)
+	)
 	local winter_log = registerBlock
 	(
 		"winter_log", "Winter Log", "res/blocks/winter_log1.png",
@@ -374,77 +394,6 @@ function main()
 		"apple_pie", "Apple Pie", "res/items/apple_pie",
 		ItemDefinition.new	(	{	base = EBaseItem.Food_Fruit,	nutrition = 8,	saturationMod = .8,	isMeat = false,	}	)
 	)
-	registerSmeltingRecipe
-    (
-        "smelt_borderstone_coal",
-		"vestige:borderstone_coal",
-		"minecraft:coal",
-		{ count = 1, xp = .1 }
-    )
-	registerSmeltingRecipe
-    (
-        "smelt_borderstone_iron",
-		"vestige:borderstone_iron",
-		"minecraft:iron_ingot",
-		{ count = 1, xp = .7 }
-    )
-	registerSmeltingRecipe
-    (
-        "smelt_borderstone_gold",
-		"vestige:borderstone_gold",
-		"minecraft:gold_ingot",
-		{ count = 1, xp = 1 }
-    )
-	registerSmeltingRecipe
-    (
-        "smelt_borderstone_diamond",
-		"vestige:borderstone_diamond",
-		"minecraft:diamond",
-		{ count = 1, xp = 1 }
-    )
-	registerSmeltingRecipe
-    (
-        "smelt_borderstone_emerald",
-		"vestige:borderstone_emerald",
-		"minecraft:emerald",
-		{ count = 1, xp = 1 }
-    )
-	registerSmeltingRecipe
-    (
-        "smelt_netherrack_iron",
-		"vestige:netherrack_iron",
-		"minecraft:iron_ingot",
-		{ count = 1, xp = .7 }
-    )
-	registerSmeltingRecipe
-    (
-        "smelt_uranium_ore",
-		"vestige:uranium_ore",
-		"vestige:uranium",
-		{ count = 1, xp = 4 }
-    )
-	registerSmeltingRecipe
-    (
-        "smelt_uranium",
-		"vestige:uranium",
-		"vestige:depleted_uranium",
-		{ count = 1, xp = 12 }
-    )
-	registerSmeltingRecipe
-    (
-        "smelt_redstone_smooth",
-		"vestige:redstone_brick",
-		"vestige:redstone_smooth",
-		{ count = 1, xp = .1 }
-    )
-	registerSmeltingRecipe
-    (
-        "smelt_sleeping_sand",
-		"vestige:sleeping_sand",
-		"vestige:sleeping_glass",
-		{ count = 1, xp = .35 }
-    )
-	
 	registerShapedRecipe
 	(
 		"recipe_enderpearl",
@@ -468,6 +417,17 @@ function main()
 		{t = "vestige:topaz", e = "minecraft:ender_eye", g = "minecraft:ghast_tear"},
 		"minecraft:experience_bottle",
 		{count = 8, group = ERecipeGroup.Armour}
+	)
+	registerShapedRecipe
+	(
+		"recipe_winter_stick",
+		{
+			"w",
+			"w"
+		},
+		{w = "vestige:winter_wood"},
+		"minecraft:stick",
+		{count = 4, group = ERecipeGroup.Structures}
 	)
 	registerShapedRecipe
 	(
@@ -549,6 +509,101 @@ function main()
 		{r = "minecraft:redstone"},
 		"vestige:redstone_brick",
 		{count = 4, group = ERecipeGroup.Structure}
+	)
+	registerShapedRecipe
+	(
+		"recipe_redstone_brick_slab",
+		{
+			"   ",
+			"rrr",
+			"   "
+		},
+		{r = "vestige:redstone_brick"},
+		"vestige:redstone_brick_slab",
+		{count = 6, group = ERecipeGroup.Structure}
+	)
+	registerShapedRecipe
+	(
+		"recipe_redstone_brick_slab",
+		{
+			"r  ",
+			"rr ",
+			"rrr"
+		},
+		{r = "vestige:redstone_brick"},
+		"vestige:redstone_brick_stairs",
+		{count = 6, group = ERecipeGroup.Structure}
+	)
+	registerShapedRecipe
+	(
+		"recipe_redstone_smooth_slab",
+		{
+			"   ",
+			"rrr",
+			"   "
+		},
+		{r = "vestige:redstone_smooth"},
+		"vestige:redstone_smooth_slab",
+		{count = 6, group = ERecipeGroup.Structure}
+	)
+	registerShapedRecipe
+	(
+		"recipe_redstone_smooth_fence",
+		{
+			"   ",
+			"rsr",
+			"rsr"
+		},
+		{r = "vestige:redstone_smooth", s = "minecraft:stick"},
+		"vestige:redstone_smooth_fence",
+		{count = 6, group = ERecipeGroup.Structure}
+	)
+	registerShapedRecipe
+	(
+		"recipe_blazing_brick",
+		{
+			"bb",
+			"bb"
+		},
+		{b = "minecraft:blaze_rod"},
+		"vestige:blazing_brick",
+		{count = 4, group = ERecipeGroup.Structure}
+	)
+	registerShapedRecipe
+	(
+		"recipe_blazing_brick_slab",
+		{
+			"   ",
+			"bbb",
+			"   "
+		},
+		{b = "vestige:blazing_brick"},
+		"vestige:blazing_brick_slab",
+		{count = 6, group = ERecipeGroup.Structure}
+	)
+	registerShapedRecipe
+	(
+		"recipe_blazing_brick_stairs",
+		{
+			"b  ",
+			"bb ",
+			"bbb"
+		},
+		{b = "vestige:blazing_brick"},
+		"vestige:blazing_brick_stairs",
+		{count = 6, group = ERecipeGroup.Structure}
+	)
+	registerShapedRecipe
+	(
+		"recipe_blazing_brick_fence",
+		{
+			"   ",
+			"bsb",
+			"bsb"
+		},
+		{b = "vestige:blazing_brick", s = "minecraft:stick"},
+		"vestige:blazing_brick_fence",
+		{count = 6, group = ERecipeGroup.Structure}
 	)
 	registerShapelessRecipe
 	(
@@ -755,6 +810,76 @@ function main()
 		"vestige:nethervice_boots",
 		{count = 1, group = ERecipeGroup.Armour}
 	)
+	registerSmeltingRecipe
+    (
+        "smelt_borderstone_coal",
+		"vestige:borderstone_coal",
+		"minecraft:coal",
+		{ count = 1, xp = .1 }
+    )
+	registerSmeltingRecipe
+    (
+        "smelt_borderstone_iron",
+		"vestige:borderstone_iron",
+		"minecraft:iron_ingot",
+		{ count = 1, xp = .7 }
+    )
+	registerSmeltingRecipe
+    (
+        "smelt_borderstone_gold",
+		"vestige:borderstone_gold",
+		"minecraft:gold_ingot",
+		{ count = 1, xp = 1 }
+    )
+	registerSmeltingRecipe
+    (
+        "smelt_borderstone_diamond",
+		"vestige:borderstone_diamond",
+		"minecraft:diamond",
+		{ count = 1, xp = 1 }
+    )
+	registerSmeltingRecipe
+    (
+        "smelt_borderstone_emerald",
+		"vestige:borderstone_emerald",
+		"minecraft:emerald",
+		{ count = 1, xp = 1 }
+    )
+	registerSmeltingRecipe
+    (
+        "smelt_netherrack_iron",
+		"vestige:netherrack_iron",
+		"minecraft:iron_ingot",
+		{ count = 1, xp = .7 }
+    )
+	registerSmeltingRecipe
+    (
+        "smelt_uranium_ore",
+		"vestige:uranium_ore",
+		"vestige:uranium",
+		{ count = 1, xp = 4 }
+    )
+	registerSmeltingRecipe
+    (
+        "smelt_uranium",
+		"vestige:uranium",
+		"vestige:depleted_uranium",
+		{ count = 1, xp = 12 }
+    )
+	registerSmeltingRecipe
+    (
+        "smelt_redstone_smooth",
+		"vestige:redstone_brick",
+		"vestige:redstone_smooth",
+		{ count = 1, xp = .1 }
+    )
+	registerSmeltingRecipe
+    (
+        "smelt_sleeping_sand",
+		"vestige:sleeping_sand",
+		"vestige:sleeping_glass",
+		{ count = 1, xp = .35 }
+    )
 	
 	local limeforest = registerBiome
 	(
