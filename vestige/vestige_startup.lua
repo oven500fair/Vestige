@@ -1,61 +1,63 @@
 function main()
-	local xray = registerBlock
-	(
-		"xray", "X-Ray Block", "res/blocks/xray.png",
-		BlockDefinition.new	(	{	hardness = 0,	resistance = 0,	sound = "grass",	}	)
-	)
 	local mush_block = registerBlock
 	(
 		"mush_block", "Mush Block", "res/blocks/mush_block.png",
 		BlockDefinition.new	(	{	hardness = 0.5,	resistance = 0.5,	sound = "gravel",	tool = EBlockTool.Shovel	}	)
 	)
+	local packed_flint = registerBlock
+	(
+		"packed_flint", "Packed Flint", "res/blocks/packed_flint.png",
+		BlockDefinition.new	(	{	hardness = .8,	resistance = 5,	sound = "gravel",	tool = EBlockTool.Shovel,	drop = "minecraft:flint",	}	)
+	)
 	local redstone_brick = registerBlock
-	(	"redstone_brick", "Redstone Brick", "res/blocks/redstone_brick.png",	BlockDefinition.new
-		(	{	hardness = 2.5,	resistance = 2.5,	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
+	(	
+		"redstone_brick", "Redstone Brick", "res/blocks/redstone_brick.png",	
+		BlockDefinition.new	(	{	hardness = 2.5,	resistance = 2.5,	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
 	)
 	local redstone_brick_slab = registerBlock
-	(	"redstone_brick_slab", "Redstone Brick Slab", "res/blocks/redstone_brick.png",	BlockDefinition.new
-		(	{	hardness = 2.5,	resistance = 2.5,	shape = "slab",	lightBlocking = 0,	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
+	(	
+		"redstone_brick_slab", "Redstone Brick Slab", "res/blocks/redstone_brick.png",	
+		BlockDefinition.new	(	{	hardness = 2.5,	resistance = 2.5,	shape = "slab",	lightBlocking = 0,	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
 	)
 	local redstone_brick_stairs = registerBlock
-	(	"redstone_brick_stairs", "Redstone Brick Stairs", "res/blocks/redstone_brick.png",	BlockDefinition.new
-		(	{	hardness = 2.5,	resistance = 2.5,	shape = "stairs",	lightBlocking = 0,	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
+	(	
+		"redstone_brick_stairs", "Redstone Brick Stairs", "res/blocks/redstone_brick.png",	
+		BlockDefinition.new	(	{	hardness = 2.5,	resistance = 2.5,	shape = "stairs",	lightBlocking = 0,	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
 	)
 	local redstone_smooth = registerBlock
-	(	"redstone_smooth", "Smooth Redstone", "res/blocks/redstone_smooth.png",	BlockDefinition.new
-		(	{	hardness = 2.5,	resistance = 2.5,	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
+	(	
+		"redstone_smooth", "Smooth Redstone", "res/blocks/redstone_smooth1.png",	
+		BlockDefinition.new	(	{	hardness = 2.5,	resistance = 2.5,	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
 	)
 	local redstone_smooth_slab = registerBlock
-	(	"redstone_smooth_slab", "Smooth Redstone Slab", "res/blocks/redstone_smooth.png",	BlockDefinition.new
-		(	{	hardness = 2.5,	resistance = 2.5,	shape = "slab",	lightBlocking = 0,	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
+	(	
+		"redstone_smooth_slab", "Smooth Redstone Slab", "res/blocks/redstone_smooth2.png",	
+		BlockDefinition.new	(	{	hardness = 2.5,	resistance = 2.5,	shape = "slab",	lightBlocking = 0,	sound = "stone",	tool = EBlockTool.Pickaxe, topTexture = "res/blocks/redstone_smooth1.png", bottomTexture = "res/blocks/redstone_smooth1.png"	}	)
 	)
 	local redstone_smooth_fence = registerBlock
-	(	"redstone_smooth_fence", "Smooth Redstone Fence", "res/blocks/redstone_smooth.png",	BlockDefinition.new
-		(	{	hardness = 2.5,	resistance = 2.5,	shape = "fence",	lightBlocking = 0,	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
-	)
-	local sand_brick = registerBlock
-	(	"sand_brick", "Sand Brick", "res/blocks/sand_brick.png",	BlockDefinition.new
-		(	{	hardness = .4,	resistance = 2,	sound = "sand",	tool = EBlockTool.Shovel,	drop = "minecraft:sand",	}	)
+	(	
+		"redstone_smooth_fence", "Smooth Redstone Fence", "res/blocks/redstone_smooth1.png",	
+		BlockDefinition.new	(	{	hardness = 2.5,	resistance = 2.5,	shape = "fence",	lightBlocking = 0,	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
 	)
 	local topaz_formation = registerBlock
 	(
 		"topaz_formation", "Topaz Formation", "res/blocks/ores/topaz_formation.png",
-		BlockDefinition.new	(	{	hardness = 4,	resistance = 5,	sound = "glass",	tool = EBlockTool.Pickaxe,	drop = "vestige:topaz",	}	)
+		BlockDefinition.new	(	{	hardness = 5,	resistance = 6,	sound = "glass",	tool = EBlockTool.Pickaxe,	drop = "vestige:topaz",	}	)
 	)
 	local topaz_block = registerBlock
 	(
 		"topaz_block", "Block of Topaz", "res/blocks/ores/topaz_block.png",
-		BlockDefinition.new	(	{	hardness = 4,	resistance = 5,	sound = "glass",	tool = EBlockTool.Pickaxe,	drop = "vestige:topaz",	}	)
+		BlockDefinition.new	(	{	hardness = 5,	resistance = 6,	sound = "glass",	tool = EBlockTool.Pickaxe	}	)
 	)
 	local uranium_ore = registerBlock
 	(
 		"uranium_ore", "Uranium Ore", "res/blocks/ores/uranium_ore.png",
-		BlockDefinition.new	(	{	hardness = 3,	resistance = 5,	sound = "stone",	tool = EBlockTool.Pickaxe,	}	)
+		BlockDefinition.new	(	{	hardness = 3,	resistance = 12,	sound = "stone",	tool = EBlockTool.Pickaxe,	}	)
 	)
 	local uranium_block = registerBlock
 	(
 		"uranium_block", "Block of Uranium", "res/blocks/ores/uranium_block.png",
-		BlockDefinition.new	(	{	hardness = 4,	resistance = 5,	sound = "stone",	tool = EBlockTool.Pickaxe,	}	)
+		BlockDefinition.new	(	{	hardness = 5,	resistance = 12,	sound = "stone",	tool = EBlockTool.Pickaxe,	}	)
 	)
 	local winter_wood = registerBlock
 	(
@@ -95,12 +97,12 @@ function main()
 	local apple_leaves = registerBlock
 	(
 		"apple_leaves", "Apple Leaves", "res/blocks/saplings/apple_leaves.png",
-		BlockDefinition.new	(	{	hardness = .15,	resistance = 0,	sound = "grass",	tool = EBlockTool.Hoe,	drop = "minecraft:apple",	dropMin = 1,	dropMax = 4,	transparent = true,	}	)
+		BlockDefinition.new	(	{	hardness = .15,	resistance = 0,	sound = "grass",	tool = EBlockTool.Hoe,	drop = "minecraft:apple",	transparent = true,	}	)
 	)
 	local green_apple_leaves = registerBlock
 	(
 		"green_apple_leaves", "Green Apple Leaves", "res/blocks/saplings/green_apple_leaves.png",
-		BlockDefinition.new	(	{	hardness = .15,	resistance = 0,	sound = "grass",	tool = EBlockTool.Hoe,	drop = "vestige:green_apple",	dropMin = 1,	dropMax = 4,	transparent = true,	}	)
+		BlockDefinition.new	(	{	hardness = .15,	resistance = 0,	sound = "grass",	tool = EBlockTool.Hoe,	drop = "vestige:green_apple",	transparent = true,	}	)
 	)
 	local enchanted_dirt = registerBlock
 	(
@@ -150,7 +152,7 @@ function main()
 	local borderstone_coal = registerBlock
 	(
 		"borderstone_coal", "Borderstone Coal Ore", "res/blocks/borderworld/ores/borderstone_ore1.png",
-		BlockDefinition.new	(	{	hardness = 3,	resistance = 18,	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
+		BlockDefinition.new	(	{	hardness = 3,	resistance = 18,	sound = "stone",	tool = EBlockTool.Pickaxe,	drop = "minecraft:coal"	}	)
 	)
 	local borderstone_iron = registerBlock
 	(
@@ -165,17 +167,17 @@ function main()
 	local borderstone_diamond = registerBlock
 	(
 		"borderstone_diamond", "Borderstone Diamond Ore", "res/blocks/borderworld/ores/borderstone_ore6.png",
-		BlockDefinition.new	(	{	hardness = 3,	resistance = 18,	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
+		BlockDefinition.new	(	{	hardness = 3,	resistance = 18,	sound = "stone",	tool = EBlockTool.Pickaxe,	drop = "minecraft:diamond"	}	)
 	)
 	local borderstone_emerald = registerBlock
 	(
 		"borderstone_emerald", "Borderstone Emerald Ore", "res/blocks/borderworld/ores/borderstone_ore7.png",
-		BlockDefinition.new	(	{	hardness = 3,	resistance = 18,	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
+		BlockDefinition.new	(	{	hardness = 3,	resistance = 18,	sound = "stone",	tool = EBlockTool.Pickaxe,	drop = "minecraft:emerald"	}	)
 	)
 	local borderstone_lapis = registerBlock
 	(
 		"borderstone_lapis", "Borderstone Lapis Ore", "res/blocks/borderworld/ores/borderstone_ore8.png",
-		BlockDefinition.new	(	{	hardness = 3,	resistance = 18,	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
+		BlockDefinition.new	(	{	hardness = 3,	resistance = 18,	sound = "stone",	tool = EBlockTool.Pickaxe,	drop = "minecraft:lapis_lazuli",	dropMin = 1,	dropMax = 4,	}	)
 	)
 	local borderstone_gravitite = registerBlock
 	(
@@ -232,16 +234,32 @@ function main()
 		"blazing_brick_stairs", "Blazing Brick Stairs", "res/blocks/blazing_brick.png",
 		BlockDefinition.new	(	{	hardness = 2.5,	resistance = 25,	shape = "stairs",	lightEmission = 12, lightBlocking = 0,	sound = "stone",	tool = EBlockTool.Pickaxe,	drop = "minecraft:glowstone_dust",	dropMin = 1,	dropMax = 2	}	)
 	)
-	local packed_flint = registerBlock
-	(
-		"packed_flint", "Packed Flint", "res/blocks/packed_flint.png",
-		BlockDefinition.new	(	{	hardness = .8,	resistance = 5,	sound = "gravel",	tool = EBlockTool.Shovel,	drop = "minecraft:flint",	}	)
+	local sand_brick = registerBlock
+	(	
+		"sand_brick", "Sand Brick", "res/blocks/sand_brick.png",
+		BlockDefinition.new	(	{	hardness = .5,	resistance = 1,	sound = "sand",	tool = EBlockTool.Shovel,	drop = "minecraft:sand",		}	)
+	)
+	local sand_brick_fence = registerBlock
+	(	
+		"sand_brick_fence", "Sand Brick Fence", "res/blocks/sand_brick.png",
+		BlockDefinition.new	(	{	hardness = .5,	resistance = 1,	sound = "sand",	tool = EBlockTool.Shovel,	drop = "minecraft:sand",	shape = "fence",	lightBlocking = 0,	}	)
+	)
+	local sand_brick_slab = registerBlock
+	(	
+		"sand_brick_slab", "Sand Brick Slab", "res/blocks/sand_brick.png",
+		BlockDefinition.new	(	{	hardness = .5,	resistance = 1,	sound = "sand",	tool = EBlockTool.Shovel,	drop = "minecraft:sand",	shape = "slab",	lightBlocking = 0,	}	)
+	)
+	local sand_brick_stairs = registerBlock
+	(	
+		"sand_brick_stairs", "Sand Brick Stairs", "res/blocks/sand_brick.png",
+		BlockDefinition.new	(	{	hardness = .5,	resistance = 1,	sound = "sand",	tool = EBlockTool.Shovel,	drop = "minecraft:sand",	shape = "stairs",	lightBlocking = 0,	}	)
 	)
 	local health_station = registerBlock
 	(
 		"health_station", "Health Station", "res/blocks/health_station1.png",
 		BlockDefinition.new	(	{	hardness = 3.5,	resistance = 12,	sound = "stone",	tool = EBlockTool.Pickaxe,	bottomTexture = "res/blocks/health_station3.png",	topTexture = "res/blocks/health_station2.png"	}	)
 	)
+	local xray = registerBlock	(	"xray", "X-Ray Block", "res/blocks/xray.png",	BlockDefinition.new	(	{	hardness = 0,	resistance = 0,	sound = "grass",	dropNothing = true,	}	)	)
 	local green_apple_sapling = registerSapling
 	(
 		"green_apple",	"Green Apple Sapling",	"res/blocks/saplings/green_apple_sapling.png",
@@ -274,7 +292,7 @@ function main()
 	)
 	local tier_armor_nethervice = registerArmorMaterial
 	(
-		"tier_armor_nethervice",	{	durabilityMultiplier = 27, head = 2, torso = 6, legs = 5, feet = 2, ench = 9,	}
+		"tier_armor_nethervice",	{	durabilityMultiplier = 19, head = 2, torso = 6, legs = 5, feet = 2, ench = 9,	}
 	)
 	local nethervice_sword = registerItem
 	(
@@ -429,7 +447,7 @@ function main()
 			"tet",
 			" t "
 		},
-		{t = "vestige:topaz", e = "minecraft:ender_eye", g = "minecraft:ghast_tear"},
+		{t = "vestige:topaz", e = "minecraft:ender_eye", g = "minecraft:magma_cream"},
 		"minecraft:experience_bottle",
 		{count = 16, group = ERecipeGroup.Armour}
 	)
@@ -519,8 +537,6 @@ function main()
 		"recipe_synthpearl",
 		{
 			"rgb",
-			"   ",
-			"   "
 		},
 		{r = "minecraft:rotten_flesh", g = "minecraft:gunpowder", b = "minecraft:bone"},
 		"vestige:synth_pearl",
@@ -560,6 +576,18 @@ function main()
 		"vestige:topaz_block",
 		{count = 1, group = ERecipeGroup.Structure}
 	)
+	registerShapedRecipe
+	(
+		"recipe_uranium_block",
+		{
+			"uuu",
+			"uuu",
+			"uuu"
+		},
+		{u = "vestige:uranium"},
+		"vestige:uranium_block",
+		{count = 1, group = ERecipeGroup.Structure}
+	)
 	registerShapelessRecipe
 	(
 		"recipe_winter_wood",
@@ -573,9 +601,7 @@ function main()
 	(
 		"recipe_winter_slab",
 		{
-			"   ",
 			"rrr",
-			"   "
 		},
 		{r = "vestige:winter_wood"},
 		"vestige:winter_wood_slab",
@@ -597,7 +623,6 @@ function main()
 	(
 		"recipe_winter_fence",
 		{
-			"   ",
 			"rsr",
 			"rsr"
 		},
@@ -609,7 +634,6 @@ function main()
 	(
 		"recipe_winter_fencegate",
 		{
-			"   ",
 			"srs",
 			"srs"
 		},
@@ -633,9 +657,7 @@ function main()
 	(
 		"recipe_redstone_brick_slab",
 		{
-			"   ",
 			"rrr",
-			"   "
 		},
 		{r = "vestige:redstone_brick"},
 		"vestige:redstone_brick_slab",
@@ -657,9 +679,7 @@ function main()
 	(
 		"recipe_redstone_smooth_slab",
 		{
-			"   ",
 			"rrr",
-			"   "
 		},
 		{r = "vestige:redstone_smooth"},
 		"vestige:redstone_smooth_slab",
@@ -669,7 +689,6 @@ function main()
 	(
 		"recipe_redstone_smooth_fence",
 		{
-			"   ",
 			"rsr",
 			"rsr"
 		},
@@ -692,9 +711,7 @@ function main()
 	(
 		"recipe_blazing_brick_slab",
 		{
-			"   ",
 			"bbb",
-			"   "
 		},
 		{b = "vestige:blazing_brick"},
 		"vestige:blazing_brick_slab",
@@ -716,7 +733,6 @@ function main()
 	(
 		"recipe_blazing_brick_fence",
 		{
-			"   ",
 			"bsb",
 			"bsb"
 		},
@@ -735,6 +751,15 @@ function main()
 	)
 	registerShapelessRecipe
 	(
+		"recipe_uranium",
+		{
+			"vestige:uranium_block"
+		},
+		"vestige:uranium",
+		{count = 9, group = ERecipeGroup.Decoration}
+	)
+	registerShapelessRecipe
+	(
 		"recipe_depleted_uranium",
 		{
 			"vestige:depleted_uranium",
@@ -745,6 +770,28 @@ function main()
 	)
 	registerShapedRecipe
 	(
+		"recipe_mush_block",
+		{
+			"aa",
+			"aa"
+		},
+		{a = "minecraft:rotten_flesh"},
+		"vestige:mush_block",
+		{count = 4, group = ERecipeGroup.Structure}
+	)
+	registerShapedRecipe
+	(
+		"recipe_packed_flint",
+		{
+			"ff",
+			"ff"
+		},
+		{f = "minecraft:flint"},
+		"vestige:packed_flint",
+		{count = 4, group = ERecipeGroup.Structure}
+	)
+	registerShapedRecipe
+	(
 		"recipe_apple_leaves",
 		{
 			"aa",
@@ -752,7 +799,7 @@ function main()
 		},
 		{a = "minecraft:apple"},
 		"vestige:apple_leaves",
-		{count = 1, group = ERecipeGroup.Structure}
+		{count = 4, group = ERecipeGroup.Structure}
 	)
 	registerShapedRecipe
 	(
@@ -763,7 +810,7 @@ function main()
 		},
 		{a = "vestige:green_apple"},
 		"vestige:green_apple_leaves",
-		{count = 1, group = ERecipeGroup.Structure}
+		{count = 4, group = ERecipeGroup.Structure}
 	)
 	registerShapedRecipe
 	(
@@ -791,8 +838,8 @@ function main()
 	(
 		"recipe_sleeping_sandstone_chiseled",
 		{
-			"s ",
-			"s "
+			"s",
+			"s"
 		},
 		{s = "vestige:sleeping_sandstone_slab"},
 		"vestige:sleeping_sandstone_chiseled",
@@ -805,9 +852,42 @@ function main()
 			"ss",
 			"ss"
 		},
-		{s = "minecraft:sandstone"},
+		{s = "minecraft:sand"},
 		"vestige:sand_brick",
 		{count = 4, group = ERecipeGroup.Structure}
+	)
+	registerShapedRecipe
+	(
+		"recipe_sand_brick_fence",
+		{
+			"sts",
+			"sts"
+		},
+		{s = "vestige:sand_brick",	t = "minecraft:stick"},
+		"vestige:sand_brick_fence",
+		{count = 6, group = ERecipeGroup.Structure}
+	)
+	registerShapedRecipe
+	(
+		"recipe_sand_brick_slab",
+		{
+			"sss",
+		},
+		{s = "vestige:sand_brick"},
+		"vestige:sand_brick_slab",
+		{count = 6, group = ERecipeGroup.Structure}
+	)
+	registerShapedRecipe
+	(
+		"recipe_sand_brick_stairs",
+		{
+			"s  ",
+			"ss ",
+			"sss"
+		},
+		{s = "vestige:sand_brick"},
+		"vestige:sand_brick_stairs",
+		{count = 6, group = ERecipeGroup.Structure}
 	)
 	registerShapedRecipe
 	(
@@ -1073,31 +1153,6 @@ function main()
 			flowerCount = 0,
 			surface = "minecraft:gravel",
 			filler = "minecraft:gravel",
-			tallGrass = "vestige:weeds",
-		}
-	)
-	local extremedeserthills = registerBiome
-	(
-		"extremedeserthills",
-		{
-			name = "Extreme Desert Hills",
-			isOverworldBiome = true,
-			grassColor = 0xBAA67F,
-			foliageColor = 0xBAA67F,
-			waterColor = 0xBAA67F,
-			skyColor = 0x7AB7FF,
-			snow = false,
-			rain = false,
-			temperature = 1,
-			downfall = 0,
-			size = 384,
-			scale = 11,
-			frequency = 4,
-			depth = 0.5,
-			grassCount = 2,
-			flowerCount = 0,
-			surface = "minecraft:sand",
-			filler = "minecraft:sand",
 			tallGrass = "vestige:weeds",
 		}
 	)

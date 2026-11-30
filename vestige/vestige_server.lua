@@ -181,22 +181,9 @@ function main()
 		{
 			target = "minecraft:stone",
 			size = 9,
-			yMin = 5,
-			yMax = 32,
-			count = 8,
-			dimension = 0,
-		}
-	)
-	registerOreFeature
-	(
-		"ft_topaz_big_generation",
-		"vestige:topaz_formation",
-		{
-			target = "minecraft:stone",
-			size = 14,
-			yMin = 5,
-			yMax = 14,
-			count = 2,
+			yMin = 2,
+			yMax = 35,
+			count = 15,
 			dimension = 0,
 		}
 	)
@@ -208,8 +195,8 @@ function main()
 			target = "minecraft:stone",
 			size = 15,
 			yMin = 45,
-			yMax = 85,
-			count = 15,
+			yMax = 60,
+			count = 12,
 			dimension = 0,
 		}
 	)
@@ -228,27 +215,14 @@ function main()
 	)
 	registerOreFeature
 	(
-		"ft_flint_borderworld_generation",
-		"vestige:packed_flint",
-		{
-			target = "vestige:borderstone",
-			size = 18,
-			yMin = 5,
-			yMax = 72,
-			count = 22,
-			dimension = 5,
-		}
-	)
-	registerOreFeature
-	(
 		"ft_nethervice_generation",
 		"vestige:nethervice",
 		{
 			target = "minecraft:netherrack",
-			size = 28,
-			yMin = 40,
-			yMax = 90,
-			count = 14,
+			size = 25,
+			yMin = 30,
+			yMax = 100,
+			count = 20,
 			dimension = -1,
 		}
 	)
@@ -297,7 +271,7 @@ function main()
 		"vestige:bordercrust",
 		{
 			target = "vestige:sleeping_sand",
-			size = 64,
+			size = 70,
 			yMin = 20,
 			yMax = 80,
 			count = 40,
@@ -310,10 +284,23 @@ function main()
 		"vestige:bordercrust",
 		{
 			target = "vestige:sleeping_sand",
-			size = 24,
+			size = 25,
 			yMin = 80,
 			yMax = 90,
 			count = 20,
+			dimension = 5,
+		}
+	)
+	registerOreFeature
+	(
+		"ft_flint_borderworld_generation",
+		"vestige:packed_flint",
+		{
+			target = "vestige:borderstone",
+			size = 15,
+			yMin = 60,
+			yMax = 90,
+			count = 15,
 			dimension = 5,
 		}
 	)
@@ -323,10 +310,10 @@ function main()
 		"vestige:borderstone_coal",
 		{
 			target = "vestige:borderstone",
-			size = 17,
-			yMin = 20,
+			size = 15,
+			yMin = 45,
 			yMax = 90,
-			count = 18,
+			count = 15,
 			dimension = 5,
 		}
 	)
@@ -336,10 +323,10 @@ function main()
 		"vestige:borderstone_iron",
 		{
 			target = "vestige:borderstone",
-			size = 14,
+			size = 15,
 			yMin = 10,
 			yMax = 90,
-			count = 38,
+			count = 35,
 			dimension = 5,
 		}
 	)
@@ -349,9 +336,9 @@ function main()
 		"vestige:borderstone_gold",
 		{
 			target = "vestige:borderstone",
-			size = 13,
+			size = 12,
 			yMin = 10,
-			yMax = 56,
+			yMax = 55,
 			count = 24,
 			dimension = 5,
 		}
@@ -362,23 +349,10 @@ function main()
 		"vestige:borderstone_diamond",
 		{
 			target = "vestige:borderstone",
-			size = 4,
-			yMin = 1,
-			yMax = 32,
-			count = 14,
-			dimension = 5,
-		}
-	)
-	registerOreFeature
-	(
-		"ft_borderstone_diamond_generation2",
-		"vestige:borderstone_diamond",
-		{
-			target = "vestige:borderstone",
-			size = 8,
-			yMin = 8,
-			yMax = 14,
-			count = 3,
+			size = 6,
+			yMin = 3,
+			yMax = 35,
+			count = 16,
 			dimension = 5,
 		}
 	)
@@ -389,9 +363,9 @@ function main()
 		{
 			target = "vestige:borderstone",
 			size = 3,
-			yMin = 1,
-			yMax = 52,
-			count = 56,
+			yMin = 3,
+			yMax = 50,
+			count = 50,
 			dimension = 5,
 		}
 	)
@@ -402,9 +376,9 @@ function main()
 		{
 			target = "vestige:borderstone",
 			size = 10,
-			yMin = 1,
-			yMax = 42,
-			count = 22,
+			yMin = 3,
+			yMax = 45,
+			count = 20,
 			dimension = 5,
 		}
 	)
@@ -414,10 +388,10 @@ function main()
 		"vestige:borderite",
 		{
 			target = "vestige:borderstone",
-			size = 26,
+			size = 30,
 			yMin = 0,
 			yMax = 2,
-			count = 38,
+			count = 45,
 			dimension = 5,
 		}
 	)
