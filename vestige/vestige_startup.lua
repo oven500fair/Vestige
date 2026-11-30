@@ -149,27 +149,42 @@ function main()
 	)
 	local borderstone_coal = registerBlock
 	(
-		"borderstone_coal", "Borderstone Coal", "res/blocks/borderworld/ores/borderstone_ore1.png",
+		"borderstone_coal", "Borderstone Coal Ore", "res/blocks/borderworld/ores/borderstone_ore1.png",
 		BlockDefinition.new	(	{	hardness = 3,	resistance = 18,	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
 	)
 	local borderstone_iron = registerBlock
 	(
-		"borderstone_iron", "Borderstone Iron", "res/blocks/borderworld/ores/borderstone_ore2.png",
+		"borderstone_iron", "Borderstone Iron Ore", "res/blocks/borderworld/ores/borderstone_ore2.png",
 		BlockDefinition.new	(	{	hardness = 3,	resistance = 18,	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
 	)
 	local borderstone_gold = registerBlock
 	(
-		"borderstone_gold", "Borderstone Gold", "res/blocks/borderworld/ores/borderstone_ore3.png",
+		"borderstone_gold", "Borderstone Gold Ore", "res/blocks/borderworld/ores/borderstone_ore3.png",
 		BlockDefinition.new	(	{	hardness = 3,	resistance = 18,	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
 	)
 	local borderstone_diamond = registerBlock
 	(
-		"borderstone_diamond", "Borderstone Diamond", "res/blocks/borderworld/ores/borderstone_ore6.png",
+		"borderstone_diamond", "Borderstone Diamond Ore", "res/blocks/borderworld/ores/borderstone_ore6.png",
 		BlockDefinition.new	(	{	hardness = 3,	resistance = 18,	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
 	)
 	local borderstone_emerald = registerBlock
 	(
-		"borderstone_emerald", "Borderstone Emerald", "res/blocks/borderworld/ores/borderstone_ore7.png",
+		"borderstone_emerald", "Borderstone Emerald Ore", "res/blocks/borderworld/ores/borderstone_ore7.png",
+		BlockDefinition.new	(	{	hardness = 3,	resistance = 18,	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
+	)
+	local borderstone_lapis = registerBlock
+	(
+		"borderstone_lapis", "Borderstone Lapis Ore", "res/blocks/borderworld/ores/borderstone_ore8.png",
+		BlockDefinition.new	(	{	hardness = 3,	resistance = 18,	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
+	)
+	local borderstone_gravitite = registerBlock
+	(
+		"borderstone_gravitite", "Borderstone Gravitite Ore", "res/blocks/borderworld/ores/borderstone_ore12.png",
+		BlockDefinition.new	(	{	hardness = 3,	resistance = 18,	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
+	)
+	local borderstone_endothanium = registerBlock
+	(
+		"borderstone_endothanium", "Borderstone Endothanium Ore", "res/blocks/borderworld/ores/borderstone_ore16.png",
 		BlockDefinition.new	(	{	hardness = 3,	resistance = 18,	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
 	)
 	local borderite = registerBlock
@@ -230,12 +245,12 @@ function main()
 	local green_apple_sapling = registerSapling
 	(
 		"green_apple",	"Green Apple Sapling",	"res/blocks/saplings/green_apple_sapling.png",
-		{	shape = "oak",	height = 4,	trunk = "vestige:sleeping_sand",	leaves = "vestige:green_apple_leaves",	}
+		{	shape = "oak",	height = 4,	trunk = "minecraft:oak_log",	leaves = "vestige:green_apple_leaves",	}
 	)
 	local apple_sapling = registerSapling
 	(
 		"apple",	"Apple Sapling",	"res/blocks/saplings/apple_sapling.png",
-		{	shape = "oak",	height = 4,	trunk = "vestige:sleeping_sand",	leaves = "vestige:apple_leaves",	}
+		{	shape = "oak",	height = 4,	trunk = "minecraft:oak_log",	leaves = "vestige:apple_leaves",	}
 	)
 	local orchid = registerPlant
 	(
@@ -250,7 +265,7 @@ function main()
 	local weeds = registerPlant
 	(
 		"weeds", "Weeds", "res/blocks/weeds.png",
-		{	soil = {	"minecraft:gravel",	"minecraft:sand",	"minecraft:grass_block",}	}
+		{	soil = {	"minecraft:gravel",	"minecraft:sand",	"minecraft:grass_block",	"vestige:mush_block"	}	}
 	)
 	
 	local tier_nethervice = registerItemTier
@@ -416,7 +431,7 @@ function main()
 		},
 		{t = "vestige:topaz", e = "minecraft:ender_eye", g = "minecraft:ghast_tear"},
 		"minecraft:experience_bottle",
-		{count = 8, group = ERecipeGroup.Armour}
+		{count = 16, group = ERecipeGroup.Armour}
 	)
 	registerShapedRecipe
 	(
@@ -427,7 +442,53 @@ function main()
 		},
 		{w = "vestige:winter_wood"},
 		"minecraft:stick",
-		{count = 4, group = ERecipeGroup.Structures}
+		{count = 8, group = ERecipeGroup.Structure}
+	)
+	registerShapedRecipe
+	(
+		"recipe_winter_craftingtable",
+		{
+			"ww",
+			"ww"
+		},
+		{w = "vestige:winter_wood"},
+		"minecraft:crafting_table",
+		{count = 1, group = ERecipeGroup.Structure}
+	)
+	registerShapedRecipe
+	(
+		"recipe_winter_chest",
+		{
+			"www",
+			"w w",
+			"www"
+		},
+		{w = "vestige:winter_wood"},
+		"minecraft:chest",
+		{count = 1, group = ERecipeGroup.Structure}
+	)
+	registerShapedRecipe
+	(
+		"recipe_winter_door",
+		{
+			"ww",
+			"ww",
+			"ww"
+		},
+		{w = "vestige:winter_wood"},
+		"minecraft:wooden_door",
+		{count = 4, group = ERecipeGroup.Structure}
+	)
+	registerShapedRecipe
+	(
+		"recipe_winter_trapdoor",
+		{
+			"www",
+			"www"
+		},
+		{w = "vestige:winter_wood"},
+		"minecraft:trapdoor",
+		{count = 4, group = ERecipeGroup.Structure}
 	)
 	registerShapedRecipe
 	(
@@ -499,6 +560,64 @@ function main()
 		"vestige:topaz_block",
 		{count = 1, group = ERecipeGroup.Structure}
 	)
+	registerShapelessRecipe
+	(
+		"recipe_winter_wood",
+		{
+			"vestige:winter_log"
+		},
+		"vestige:winter_wood",
+		{count = 4, group = ERecipeGroup.Structure}
+	)
+	registerShapedRecipe
+	(
+		"recipe_winter_slab",
+		{
+			"   ",
+			"rrr",
+			"   "
+		},
+		{r = "vestige:winter_wood"},
+		"vestige:winter_wood_slab",
+		{count = 6, group = ERecipeGroup.Structure}
+	)
+	registerShapedRecipe
+	(
+		"recipe_winter_stairs",
+		{
+			"r  ",
+			"rr ",
+			"rrr"
+		},
+		{r = "vestige:winter_wood"},
+		"vestige:winter_wood_stairs",
+		{count = 6, group = ERecipeGroup.Structure}
+	)
+	registerShapedRecipe
+	(
+		"recipe_winter_fence",
+		{
+			"   ",
+			"rsr",
+			"rsr"
+		},
+		{r = "vestige:winter_wood", s = "minecraft:stick"},
+		"vestige:winter_wood_fence",
+		{count = 6, group = ERecipeGroup.Structure}
+	)
+	registerShapedRecipe
+	(
+		"recipe_winter_fencegate",
+		{
+			"   ",
+			"srs",
+			"srs"
+		},
+		{r = "vestige:winter_wood", s = "minecraft:stick"},
+		"vestige:winter_wood_fencegate",
+		{count = 6, group = ERecipeGroup.Structure}
+	)
+	
 	registerShapedRecipe
 	(
 		"recipe_redstone_brick",
@@ -524,7 +643,7 @@ function main()
 	)
 	registerShapedRecipe
 	(
-		"recipe_redstone_brick_slab",
+		"recipe_redstone_brick_stairs",
 		{
 			"r  ",
 			"rr ",
@@ -891,13 +1010,13 @@ function main()
 			foliageColor = 0x46D132,
 			waterColor = 0x346FE3,
 			skyColor = 0x6EB5FF,
-			snow = true,
+			snow = false,
 			rain = true,
 			temperature = .7,
 			downfall = .93,
-			size = 512,
+			size = 384,
 			scale = 1.2,
-			frequency = 6,
+			frequency = 4,
 			depth = 0.33,
 			grassCount = 2,
 			flowerCount = 1,
@@ -921,9 +1040,9 @@ function main()
 			rain = true,
 			temperature = -.67,
 			downfall = .22,
-			size = 512,
+			size = 384,
 			scale = .2,
-			frequency = 6,
+			frequency = 4,
 			depth = 0.33,
 			grassCount = 1,
 			flowerCount = 0,
@@ -942,18 +1061,43 @@ function main()
 			foliageColor = 0xBAA67F,
 			waterColor = 0xBAA67F,
 			skyColor = 0x08679F,
-			snow = true,
+			snow = false,
 			rain = true,
 			temperature = .82,
 			downfall = .05,
-			size = 512,
+			size = 384,
 			scale = .7,
-			frequency = 6,
+			frequency = 4,
 			depth = 0.33,
 			grassCount = 2,
 			flowerCount = 0,
 			surface = "minecraft:gravel",
 			filler = "minecraft:gravel",
+			tallGrass = "vestige:weeds",
+		}
+	)
+	local extremedeserthills = registerBiome
+	(
+		"extremedeserthills",
+		{
+			name = "Extreme Desert Hills",
+			isOverworldBiome = true,
+			grassColor = 0xBAA67F,
+			foliageColor = 0xBAA67F,
+			waterColor = 0xBAA67F,
+			skyColor = 0x7AB7FF,
+			snow = false,
+			rain = false,
+			temperature = 1,
+			downfall = 0,
+			size = 384,
+			scale = 11,
+			frequency = 4,
+			depth = 0.5,
+			grassCount = 2,
+			flowerCount = 0,
+			surface = "minecraft:sand",
+			filler = "minecraft:sand",
 			tallGrass = "vestige:weeds",
 		}
 	)
