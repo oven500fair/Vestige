@@ -57,7 +57,7 @@ function main()
 	local uranium_block = registerBlock
 	(
 		"uranium_block", "Block of Uranium", "res/blocks/ores/uranium_block.png",
-		BlockDefinition.new	(	{	hardness = 5,	resistance = 12,	sound = "stone",	tool = EBlockTool.Pickaxe,	}	)
+		BlockDefinition.new	(	{	hardness = 5,	resistance = 12,	sound = "metal",	tool = EBlockTool.Pickaxe,	}	)
 	)
 	local winter_wood = registerBlock
 	(
@@ -104,10 +104,10 @@ function main()
 		"green_apple_leaves", "Green Apple Leaves", "res/blocks/saplings/green_apple_leaves.png",
 		BlockDefinition.new	(	{	hardness = .15,	resistance = 0,	sound = "grass",	tool = EBlockTool.Hoe,	drop = "vestige:green_apple",	transparent = true,	}	)
 	)
-	local enchanted_dirt = registerBlock
+	local enchanted_block = registerBlock
 	(
-		"enchanted_dirt", "Enchanted Dirt", "res/blocks/borderworld/enchanted_dirt.png",
-		BlockDefinition.new	(	{	hardness = .35,	resistance = 1,	sound = "grass",	tool = EBlockTool.Shovel,	}	)
+		"enchanted_block", "Enchanted Block", "res/blocks/borderworld/enchanted_gold_block.png",
+		BlockDefinition.new	(	{	hardness = 5,	resistance = 255,	sound = "metal",	tool = EBlockTool.Pickaxe,	}	)
 	)
 	local sleeping_sand = registerBlock
 	(
@@ -273,17 +273,17 @@ function main()
 	local orchid = registerPlant
 	(
 		"orchid", "Orchid", "res/blocks/borderworld/orchid.png",
-		{	soil = {	"vestige:sleeping_sand",	"vestige:borderstone",	"vestige:bordercrust",	"minecraft:sand",	"minecraft:grass_block",	"minecraft:netherrack",	"minecraft:endstone",	"minecraft:veloett_grass",	"minecraft:nugrass",	}	}
+		{	soil = {	"vestige:sleeping_sand",	"vestige:borderstone",	"vestige:bordercrust",	"vestige:mush_block",	"minecraft:sand",	"minecraft:stained_sand",	"minecraft:grass_block",	"minecraft:netherrack",	"minecraft:white_stone",	"minecraft:veloett_grass",	"minecraft:nugrass",	}	}
 	)
 	local spikebulb = registerPlant
 	(
 		"spikebulb", "Spikebulb", "res/blocks/borderworld/spikebulb.png",
-		{	soil = {	"vestige:sleeping_sand",	"vestige:borderstone",	"vestige:bordercrust",	"minecraft:sand",	"minecraft:grass_block",	"minecraft:netherrack",	"minecraft:endstone",	"minecraft:veloett_grass",	"minecraft:nugrass",	}	}
+		{	soil = {	"vestige:sleeping_sand",	"vestige:borderstone",	"vestige:bordercrust",	"vestige:mush_block",	"minecraft:sand",	"minecraft:stained_sand",	"minecraft:grass_block",	"minecraft:netherrack",	"minecraft:white_stone",	"minecraft:veloett_grass",	"minecraft:nugrass",	}	}
 	)
 	local weeds = registerPlant
 	(
 		"weeds", "Weeds", "res/blocks/weeds.png",
-		{	soil = {	"minecraft:gravel",	"minecraft:sand",	"minecraft:grass_block",	"vestige:mush_block"	}	}
+		{	soil = {	"minecraft:gravel",	"minecraft:sand",	"minecraft:stained_sand",	"minecraft:grass_block",	"vestige:mush_block"	}	}
 	)
 	
 	local tier_nethervice = registerItemTier
@@ -341,7 +341,7 @@ function main()
 	)
 	local tier_topaz = registerItemTier
 	(
-		"tier_topaz",	{	level = 3,	damage = 3,	uses = 1210,	speed = 7,	ench = 16,	}
+		"tier_topaz",	{	level = 4,	damage = 3,	uses = 1210,	speed = 7,	ench = 16,	}
 	)
 	local tier_armor_topaz = registerArmorMaterial
 	(
@@ -392,10 +392,58 @@ function main()
 		"topaz_boots", "Topaz Boots", "res/armor/topaz_armor4.png",
 		ItemDefinition.new	(	{	base = EBaseItem.Boots,	armorSet = "tier_armor_topaz",	customArmorMaterial = tier_armor_topaz,	maxStackSize = 1,	}	)
 	)
-	local synth_pearl = registerItem
+	local tier_uranium = registerItemTier
 	(
-		"synth_pearl", "Synth Pearl", "res/items/synth_pearl",
-		ItemDefinition.new	(	{	base = EBaseItem.Food_Fruit, nutrition = 8, saturationMod = .1, canAlwaysEat = true	}	)
+		"tier_uranium",	{	level = 8,	damage = 7,	uses = 5375,	speed = 11,	ench = 22,	}
+	)
+	local tier_armor_uranium = registerArmorMaterial
+	(
+		"tier_armor_uranium",	{	durabilityMultiplier = 84, head = 6, torso = 8, legs = 6, feet = 6, ench = 25,	}
+	)
+	local uranium_sword = registerItem
+	(
+		"uranium_sword", "Uranium Sword", "res/tools/uranium_tools1.png",
+		ItemDefinition.new	(	{	base = EBaseItem.Weapon,	customTier = tier_uranium,	material = EItemMaterial.Iron,	maxStackSize = 1,	}	)
+	)
+	local uranium_shovel = registerItem
+	(
+		"uranium_shovel", "Uranium Shovel", "res/tools/uranium_tools2.png",
+		ItemDefinition.new	(	{	base = EBaseItem.Shovel,	customTier = tier_uranium,	material = EItemMaterial.Iron,	maxStackSize = 1,	}	)
+	)
+	local uranium_pickaxe = registerItem
+	(
+		"uranium_pickaxe", "Uranium Pickaxe", "res/tools/uranium_tools3.png",
+		ItemDefinition.new	(	{	base = EBaseItem.Pickaxe,	customTier = tier_uranium,	material = EItemMaterial.Iron,	maxStackSize = 1,	}	)
+	)
+	local uranium_axe = registerItem
+	(
+		"uranium_axe", "Uranium Axe", "res/tools/uranium_tools4.png",
+		ItemDefinition.new	(	{	base = EBaseItem.Hatchet,	customTier = tier_uranium,	material = EItemMaterial.Iron,	maxStackSize = 1,	}	)
+	)
+	local uranium_hoe = registerItem
+	(
+		"uranium_hoe", "Uranium Hoe", "res/tools/uranium_tools5.png",
+		ItemDefinition.new	(	{	base = EBaseItem.Hoe,	customTier = tier_uranium,	material = EItemMaterial.Iron,	maxStackSize = 1,	}	)
+	)
+	local uranium_helmet = registerItem
+	(
+		"uranium_helmet", "Uranium Helmet", "res/armor/uranium_armor1.png",
+		ItemDefinition.new	(	{	base = EBaseItem.Helmet,	armorSet = "tier_armor_uranium",	customArmorMaterial = tier_armor_uranium,	maxStackSize = 1,	}	)
+	)
+	local uranium_chestplate = registerItem
+	(
+		"uranium_chestplate", "Uranium Chestplate", "res/armor/uranium_armor2.png",
+		ItemDefinition.new	(	{	base = EBaseItem.Chestplate,	armorSet = "tier_armor_uranium",	customArmorMaterial = tier_armor_uranium,	maxStackSize = 1,	}	)
+	)
+	local uranium_leggings = registerItem
+	(
+		"uranium_leggings", "Uranium Leggings", "res/armor/uranium_armor3.png",
+		ItemDefinition.new	(	{	base = EBaseItem.Leggings,	armorSet = "tier_armor_uranium",	customArmorMaterial = tier_armor_uranium,	maxStackSize = 1,	}	)
+	)
+	local uranium_boots = registerItem
+	(
+		"uranium_boots", "Uranium Boots", "res/armor/uranium_armor4.png",
+		ItemDefinition.new	(	{	base = EBaseItem.Boots,	armorSet = "tier_armor_uranium",	customArmorMaterial = tier_armor_uranium,	maxStackSize = 1,	}	)
 	)
 	local topaz = registerItem
 	(
@@ -412,20 +460,30 @@ function main()
 		"depleted_uranium", "Depleted Uranium", "res/items/uranium_depleted",
 		ItemDefinition.new	(	{	base = EBaseItem.Ingot,	material = EItemMaterial.Redstone	}	)
 	)
+	local synth_pearl = registerItem
+	(
+		"synth_pearl", "Synth Pearl", "res/items/food/synth_pearl",
+		ItemDefinition.new	(	{	base = EBaseItem.Food_Fruit, nutrition = 8, saturationMod = .1, canAlwaysEat = true	}	)
+	)
 	local green_apple = registerItem
 	(
-		"green_apple", "Green Apple", "res/items/green_apple1",
-		ItemDefinition.new	(	{	base = EBaseItem.Food_Fruit,	nutrition = 2,	saturationMod = .9,	isMeat = false,	}	)
+		"green_apple", "Green Apple", "res/items/food/green_apple1",
+		ItemDefinition.new	(	{	base = EBaseItem.Food_Fruit,	nutrition = 2,	saturationMod = .45,	isMeat = false,	}	)
 	)
 	local diamond_apple = registerItem
 	(
-		"diamond_apple", "Diamond Apple", "res/items/green_apple2",
-		ItemDefinition.new	(	{	base = EBaseItem.Food_Fruit,	nutrition = 2,	saturationMod = 1.33,	canAlwaysEat = true,	isMeat = false,	}	)
+		"diamond_apple", "Diamond Apple", "res/items/food/green_apple2",
+		ItemDefinition.new	(	{	base = EBaseItem.Food_Fruit,	nutrition = 2,	saturationMod = 1.1,	canAlwaysEat = true,	isMeat = false,	}	)
 	)
 	local apple_pie = registerItem
 	(
-		"apple_pie", "Apple Pie", "res/items/apple_pie",
-		ItemDefinition.new	(	{	base = EBaseItem.Food_Fruit,	nutrition = 8,	saturationMod = .8,	isMeat = false,	}	)
+		"apple_pie", "Apple Pie", "res/items/food/apple_pie",
+		ItemDefinition.new	(	{	base = EBaseItem.Food_Fruit,	nutrition = 8,	saturationMod = .85,	isMeat = false,	}	)
+	)
+	local chicken_dinner = registerItem
+	(
+		"chicken_dinner", "Chicken Dinner", "res/items/food/chicken_dinner",
+		ItemDefinition.new	(	{	base = EBaseItem.Food_Bread,	nutrition = 9,	saturationMod = .75,	isMeat = true,	}	)
 	)
 	registerShapedRecipe
 	(
@@ -508,17 +566,23 @@ function main()
 		"minecraft:trapdoor",
 		{count = 4, group = ERecipeGroup.Structure}
 	)
-	registerShapedRecipe
+	registerShapelessRecipe
 	(
 		"recipe_diamond_apple",
 		{
-			" d ",
-			"dgd",
-			" d "
+			"minecraft:diamond",	"vestige:green_apple"
 		},
-		{g = "vestige:green_apple", d = "minecraft:diamond"},
 		"vestige:diamond_apple",
-		{count = 4, group = ERecipeGroup.Food}
+		{count = 1, group = ERecipeGroup.Food}
+	)
+	registerShapelessRecipe
+	(
+		"recipe_chicken_dinner",
+		{
+			"minecraft:cooked_chicken",	"minecraft:baked_potato",	"minecraft:carrot"
+		},
+		"vestige:chicken_dinner",
+		{count = 3, group = ERecipeGroup.Food}
 	)
 	registerShapedRecipe
 	(
@@ -1115,6 +1179,124 @@ function main()
 		"vestige:topaz_boots",
 		{count = 1, group = ERecipeGroup.Armour}
 	)
+	registerShapedRecipe
+	(
+		"recipe_uranium_sword",
+		{
+			"t",
+			"t",
+			"s"
+		},
+		{t = "vestige:uranium", s = "minecraft:stick"},
+		"vestige:uranium_sword",
+		{count = 1, group = ERecipeGroup.Tool}
+	)
+	registerShapedRecipe
+	(
+		"recipe_uranium_shovel",
+		{
+			"t",
+			"s",
+			"s"
+		},
+		{t = "vestige:uranium", s = "minecraft:stick"},
+		"vestige:uranium_shovel",
+		{count = 1, group = ERecipeGroup.Tool}
+	)
+	registerShapedRecipe
+	(
+		"recipe_uranium_pickaxe",
+		{
+			"ttt",
+			" s ",
+			" s "
+		},
+		{t = "vestige:uranium", s = "minecraft:stick"},
+		"vestige:uranium_pickaxe",
+		{count = 1, group = ERecipeGroup.Tool}
+	)
+	registerShapedRecipe
+	(
+		"recipe_uranium_axe",
+		{
+			"tt",
+			"st",
+			"s "
+		},
+		{t = "vestige:uranium", s = "minecraft:stick"},
+		"vestige:uranium_axe",
+		{count = 1, group = ERecipeGroup.Tool}
+	)
+	registerShapedRecipe
+	(
+		"recipe_uranium_hoe",
+		{
+			"tt",
+			"s ",
+			"s "
+		},
+		{t = "vestige:uranium", s = "minecraft:stick"},
+		"vestige:uranium_hoe",
+		{count = 1, group = ERecipeGroup.Tool}
+	)
+	registerShapedRecipe
+	(
+		"recipe_uranium_helmet",
+		{
+			"ttt",
+			"t t"
+		},
+		{t = "vestige:uranium"},
+		"vestige:uranium_helmet",
+		{count = 1, group = ERecipeGroup.Armour}
+	)
+	registerShapedRecipe
+	(
+		"recipe_uranium_chestplate",
+		{
+			"t t",
+			"ttt",
+			"ttt"
+		},
+		{t = "vestige:uranium"},
+		"vestige:uranium_chestplate",
+		{count = 1, group = ERecipeGroup.Armour}
+	)
+	registerShapedRecipe
+	(
+		"recipe_uranium_leggings",
+		{
+			"ttt",
+			"t t",
+			"t t"
+		},
+		{t = "vestige:uranium"},
+		"vestige:uranium_leggings",
+		{count = 1, group = ERecipeGroup.Armour}
+	)
+	registerShapedRecipe
+	(
+		"recipe_uranium_boots",
+		{
+			"t t",
+			"t t",
+		},
+		{t = "vestige:uranium"},
+		"vestige:uranium_boots",
+		{count = 1, group = ERecipeGroup.Armour}
+	)
+	registerShapedRecipe
+	(
+		"recipe_enchanted_block",
+		{
+			"grg",
+			"rrr",
+			"grg"
+		},
+		{r = "minecraft:redstone",	g = "minecraft:gold_ingot"},
+		"vestige:enchanted_block",
+		{count = 4, group = ERecipeGroup.Structure}
+	)
 	registerSmeltingRecipe
     (
         "smelt_borderstone_coal",
@@ -1360,10 +1542,10 @@ function main()
 		"portal_borderworld_nurealm", "Borderworld Nurealm Portal", "res/blocks/portals/portal_borderworld_nurealm.png",
 		BlockDefinition.new	(	{	hardness = -1,	resistance = 6000000,	lightEmission = 15, lightBlocking = 0,	sound = "glass",	tool = EBlockTool.Pickaxe,	transparent = true,	dropNothing = true,	}	)
 	)
-	local portal_borderworld = registerPortal	(	"portal_borderworld",	{	block = "vestige:portal_borderworld",	frame = "vestige:sleeping_sandstone",	from = "minecraft:overworld",	to = "vestige:borderworld",	bidirectional = true,	cooldown = 88	}	)
-	local portal_borderworld_nether = registerPortal	(	"portal_borderworld_nether",	{	block = "vestige:portal_borderworld_nether",	frame = "vestige:sleeping_sandstone",	from = "minecraft:nether",		to = "vestige:borderworld",	bidirectional = true,	cooldown = 88	}	)
-	local portal_borderworld_end = registerPortal	(	"portal_borderworld_end",		{	block = "vestige:portal_borderworld_end",		frame = "vestige:sleeping_sandstone",	from = "minecraft:end",			to = "vestige:borderworld",	bidirectional = true,	cooldown = 88	}	)
-	local portal_borderworld_outerend = registerPortal	(	"portal_borderworld_outerend",	{	block = "vestige:portal_borderworld_outerend",	frame = "vestige:sleeping_sandstone",	from = "minecraft:outer_end",		to = "vestige:borderworld",	bidirectional = true,	cooldown = 88	}	)
-	local portal_borderworld_aether = registerPortal	(	"portal_borderworld_aether",	{	block = "vestige:portal_borderworld_aether",	frame = "vestige:sleeping_sandstone",	from = "minecraft:aether",		to = "vestige:borderworld",	bidirectional = true,	cooldown = 88	}	)
-	local portal_borderworld_nurealm = registerPortal	(	"portal_borderworld_nurealm",	{	block = "vestige:portal_borderworld_nurealm",	frame = "vestige:sleeping_sandstone",	from = "minecraft:nurealm",		to = "vestige:borderworld",	bidirectional = true,	cooldown = 88	}	)
+	local portal_borderworld = registerPortal	(	"portal_borderworld",	{	block = "vestige:portal_borderworld",	frame = "vestige:enchanted_block",	from = "minecraft:overworld",	to = "vestige:borderworld",	bidirectional = true,	cooldown = 88	}	)
+	local portal_borderworld_nether = registerPortal	(	"portal_borderworld_nether",	{	block = "vestige:portal_borderworld_nether",	frame = "vestige:enchanted_block",	from = "minecraft:nether",		to = "vestige:borderworld",	bidirectional = true,	cooldown = 88	}	)
+	local portal_borderworld_end = registerPortal	(	"portal_borderworld_end",		{	block = "vestige:portal_borderworld_end",		frame = "vestige:enchanted_block",	from = "minecraft:end",			to = "vestige:borderworld",	bidirectional = true,	cooldown = 88	}	)
+	local portal_borderworld_outerend = registerPortal	(	"portal_borderworld_outerend",	{	block = "vestige:portal_borderworld_outerend",	frame = "vestige:enchanted_block",	from = "minecraft:outer_end",		to = "vestige:borderworld",	bidirectional = true,	cooldown = 88	}	)
+	local portal_borderworld_aether = registerPortal	(	"portal_borderworld_aether",	{	block = "vestige:portal_borderworld_aether",	frame = "vestige:enchanted_block",	from = "minecraft:aether",		to = "vestige:borderworld",	bidirectional = true,	cooldown = 88	}	)
+	local portal_borderworld_nurealm = registerPortal	(	"portal_borderworld_nurealm",	{	block = "vestige:portal_borderworld_nurealm",	frame = "vestige:enchanted_block",	from = "minecraft:nurealm",		to = "vestige:borderworld",	bidirectional = true,	cooldown = 88	}	)
 end
