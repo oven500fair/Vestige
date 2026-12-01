@@ -288,7 +288,7 @@ function main()
 	
 	local tier_nethervice = registerItemTier
 	(
-		"tier_nethervice",	{	level = 3,	damage = 2,	uses = 990,	speed = 6,	ench = 14,	}
+		"tier_nethervice",	{	level = 3,	damage = 2,	uses = 890,	speed = 6,	ench = 14,	}
 	)
 	local tier_armor_nethervice = registerArmorMaterial
 	(
@@ -341,11 +341,11 @@ function main()
 	)
 	local tier_topaz = registerItemTier
 	(
-		"tier_topaz",	{	level = 3,	damage = 3,	uses = 1280,	speed = 7,	ench = 14,	}
+		"tier_topaz",	{	level = 3,	damage = 3,	uses = 1210,	speed = 7,	ench = 16,	}
 	)
 	local tier_armor_topaz = registerArmorMaterial
 	(
-		"tier_armor_topaz",	{	durabilityMultiplier = 26, head = 4, torso = 5, legs = 5, feet = 4, ench = 8,	}
+		"tier_armor_topaz",	{	durabilityMultiplier = 27, head = 3, torso = 7, legs = 5, feet = 2, ench = 16,	}
 	)
 	local topaz_sword = registerItem
 	(
@@ -1007,6 +1007,112 @@ function main()
 		},
 		{n = "vestige:nethervice", i = "minecraft:iron_boots"},
 		"vestige:nethervice_boots",
+		{count = 1, group = ERecipeGroup.Armour}
+	)
+	registerShapedRecipe
+	(
+		"recipe_topaz_sword",
+		{
+			"t",
+			"t",
+			"s"
+		},
+		{t = "vestige:topaz", s = "minecraft:stick"},
+		"vestige:topaz_sword",
+		{count = 1, group = ERecipeGroup.Tool}
+	)
+	registerShapedRecipe
+	(
+		"recipe_topaz_shovel",
+		{
+			"t",
+			"s",
+			"s"
+		},
+		{t = "vestige:topaz", s = "minecraft:stick"},
+		"vestige:topaz_shovel",
+		{count = 1, group = ERecipeGroup.Tool}
+	)
+	registerShapedRecipe
+	(
+		"recipe_topaz_pickaxe",
+		{
+			"ttt",
+			" s ",
+			" s "
+		},
+		{t = "vestige:topaz", s = "minecraft:stick"},
+		"vestige:topaz_pickaxe",
+		{count = 1, group = ERecipeGroup.Tool}
+	)
+	registerShapedRecipe
+	(
+		"recipe_topaz_axe",
+		{
+			"tt",
+			"st",
+			"s "
+		},
+		{t = "vestige:topaz", s = "minecraft:stick"},
+		"vestige:topaz_axe",
+		{count = 1, group = ERecipeGroup.Tool}
+	)
+	registerShapedRecipe
+	(
+		"recipe_topaz_hoe",
+		{
+			"tt",
+			"s ",
+			"s "
+		},
+		{t = "vestige:topaz", s = "minecraft:stick"},
+		"vestige:topaz_hoe",
+		{count = 1, group = ERecipeGroup.Tool}
+	)
+	registerShapedRecipe
+	(
+		"recipe_topaz_helmet",
+		{
+			"ttt",
+			"t t"
+		},
+		{t = "vestige:topaz"},
+		"vestige:topaz_helmet",
+		{count = 1, group = ERecipeGroup.Armour}
+	)
+	registerShapedRecipe
+	(
+		"recipe_topaz_chestplate",
+		{
+			"t t",
+			"ttt",
+			"ttt"
+		},
+		{t = "vestige:topaz"},
+		"vestige:topaz_chestplate",
+		{count = 1, group = ERecipeGroup.Armour}
+	)
+	registerShapedRecipe
+	(
+		"recipe_topaz_leggings",
+		{
+			"ttt",
+			"t t",
+			"t t"
+		},
+		{t = "vestige:topaz"},
+		"vestige:topaz_leggings",
+		{count = 1, group = ERecipeGroup.Armour}
+	)
+	registerShapedRecipe
+	(
+		"recipe_topaz_boots",
+		{
+			"t t",
+			"t t",
+		},
+		{t = "vestige:topaz"},
+		"vestige:topaz_boots",
 		{count = 1, group = ERecipeGroup.Armour}
 	)
 	registerSmeltingRecipe
