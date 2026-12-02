@@ -42,7 +42,7 @@ function main()
 	local topaz_formation = registerBlock
 	(
 		"topaz_formation", "Topaz Formation", "res/blocks/ores/topaz_formation.png",
-		BlockDefinition.new	(	{	hardness = 5,	resistance = 6,	sound = "glass",	tool = EBlockTool.Pickaxe,	drop = "vestige:topaz",	}	)
+		BlockDefinition.new	(	{	hardness = 4,	resistance = 6,	sound = "glass",	tool = EBlockTool.Pickaxe,	drop = "vestige:topaz",	}	)
 	)
 	local topaz_block = registerBlock
 	(
@@ -52,12 +52,12 @@ function main()
 	local uranium_ore = registerBlock
 	(
 		"uranium_ore", "Uranium Ore", "res/blocks/ores/uranium_ore.png",
-		BlockDefinition.new	(	{	hardness = 3,	resistance = 12,	sound = "stone",	tool = EBlockTool.Pickaxe,	}	)
+		BlockDefinition.new	(	{	hardness = 3,	resistance = 12,	sound = "stone",	tool = EBlockTool.Pickaxe,		}	)
 	)
 	local uranium_block = registerBlock
 	(
 		"uranium_block", "Block of Uranium", "res/blocks/ores/uranium_block.png",
-		BlockDefinition.new	(	{	hardness = 5,	resistance = 12,	sound = "metal",	tool = EBlockTool.Pickaxe,	}	)
+		BlockDefinition.new	(	{	hardness = 5,	resistance = 12,	sound = "metal",	tool = EBlockTool.Pickaxe,		}	)
 	)
 	local winter_wood = registerBlock
 	(
@@ -67,27 +67,27 @@ function main()
 	local winter_wood_slab = registerBlock
 	(
 		"winter_wood_slab", "Winter Wood Slab", "res/blocks/winter_wood.png",
-		BlockDefinition.new	(	{	hardness = 1.2,	resistance = 2,	sound = "wood",	tool = EBlockTool.Hatchet,	lightBlocking = 0,	shape = "slab"	}	)
+		BlockDefinition.new	(	{	hardness = 2,	resistance = 2,	sound = "wood",	tool = EBlockTool.Hatchet,	lightBlocking = 0,	shape = "slab"	}	)
 	)
 	local winter_wood_stairs = registerBlock
 	(
 		"winter_wood_stairs", "Winter Wood Stairs", "res/blocks/winter_wood.png",
-		BlockDefinition.new	(	{	hardness = 1.2,	resistance = 2,	sound = "wood",	tool = EBlockTool.Hatchet,	lightBlocking = 0,	shape = "stairs"	}	)
+		BlockDefinition.new	(	{	hardness = 2,	resistance = 2,	sound = "wood",	tool = EBlockTool.Hatchet,	lightBlocking = 0,	shape = "stairs"	}	)
 	)
 	local winter_wood_fence = registerBlock
 	(
 		"winter_wood_fence", "Winter Wood Fence", "res/blocks/winter_wood.png",
-		BlockDefinition.new	(	{	hardness = 1.2,	resistance = 2,	sound = "wood",	tool = EBlockTool.Hatchet,	lightBlocking = 0,	shape = "fence"	}	)
+		BlockDefinition.new	(	{	hardness = 2,	resistance = 2,	sound = "wood",	tool = EBlockTool.Hatchet,	lightBlocking = 0,	shape = "fence"	}	)
 	)
 	local winter_wood_fencegate = registerBlock
 	(
 		"winter_wood_fencegate", "Winter Wood Fence Gate", "res/blocks/winter_wood.png",
-		BlockDefinition.new	(	{	hardness = 1.2,	resistance = 2,	sound = "wood",	tool = EBlockTool.Hatchet,	lightBlocking = 0,	shape = "fence_gate"	}	)
+		BlockDefinition.new	(	{	hardness = 2,	resistance = 2,	sound = "wood",	tool = EBlockTool.Hatchet,	lightBlocking = 0,	shape = "fence_gate"	}	)
 	)
 	local winter_log = registerBlock
 	(
 		"winter_log", "Winter Log", "res/blocks/winter_log1.png",
-		BlockDefinition.new	(	{	hardness = 1.2,	resistance = 2,	sound = "wood",	tool = EBlockTool.Hatchet, topTexture = "res/blocks/winter_log2.png", bottomTexture = "res/blocks/winter_log2.png",	}	)
+		BlockDefinition.new	(	{	hardness = 2,	resistance = 2,	sound = "wood",	tool = EBlockTool.Hatchet, topTexture = "res/blocks/winter_log2.png", bottomTexture = "res/blocks/winter_log2.png",	}	)
 	)
 	local winter_leaves = registerBlock
 	(
@@ -106,8 +106,8 @@ function main()
 	)
 	local enchanted_block = registerBlock
 	(
-		"enchanted_block", "Enchanted Block", "res/blocks/borderworld/enchanted_gold_block.png",
-		BlockDefinition.new	(	{	hardness = 5,	resistance = 255,	sound = "metal",	tool = EBlockTool.Pickaxe,	}	)
+		"enchanted_block", "Enchanted Portal Frame", "res/blocks/borderworld/enchanted_block1.png",
+		BlockDefinition.new	(	{	hardness = 5,	resistance = 255,	sound = "metal",	tool = EBlockTool.Pickaxe,	bottomTexture = "res/blocks/borderworld/enchanted_block2.png",	topTexture = "res/blocks/borderworld/enchanted_block2.png"	}	)
 	)
 	local sleeping_sand = registerBlock
 	(
@@ -144,70 +144,65 @@ function main()
 		"sleeping_glass", "Sleeping Glass", "res/blocks/borderworld/sleeping_glass.png",
 		BlockDefinition.new	(	{	hardness = .15,	resistance = 8,	sound = "glass",	tool = EBlockTool.Pickaxe,	transparent = true,	dropNothing = true,	}	)
 	)
-	local borderstone = registerBlock
-	(
-		"borderstone", "Borderstone", "res/blocks/borderworld/borderstone.png",
-		BlockDefinition.new	(	{	hardness = 3,	resistance = 18,	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
-	)
-	local borderstone_coal = registerBlock
-	(
-		"borderstone_coal", "Borderstone Coal Ore", "res/blocks/borderworld/ores/borderstone_ore1.png",
-		BlockDefinition.new	(	{	hardness = 3,	resistance = 18,	sound = "stone",	tool = EBlockTool.Pickaxe,	drop = "minecraft:coal"	}	)
-	)
-	local borderstone_iron = registerBlock
-	(
-		"borderstone_iron", "Borderstone Iron Ore", "res/blocks/borderworld/ores/borderstone_ore2.png",
-		BlockDefinition.new	(	{	hardness = 3,	resistance = 18,	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
-	)
-	local borderstone_gold = registerBlock
-	(
-		"borderstone_gold", "Borderstone Gold Ore", "res/blocks/borderworld/ores/borderstone_ore3.png",
-		BlockDefinition.new	(	{	hardness = 3,	resistance = 18,	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
-	)
-	local borderstone_diamond = registerBlock
-	(
-		"borderstone_diamond", "Borderstone Diamond Ore", "res/blocks/borderworld/ores/borderstone_ore6.png",
-		BlockDefinition.new	(	{	hardness = 3,	resistance = 18,	sound = "stone",	tool = EBlockTool.Pickaxe,	drop = "minecraft:diamond"	}	)
-	)
-	local borderstone_emerald = registerBlock
-	(
-		"borderstone_emerald", "Borderstone Emerald Ore", "res/blocks/borderworld/ores/borderstone_ore7.png",
-		BlockDefinition.new	(	{	hardness = 3,	resistance = 18,	sound = "stone",	tool = EBlockTool.Pickaxe,	drop = "minecraft:emerald"	}	)
-	)
-	local borderstone_lapis = registerBlock
-	(
-		"borderstone_lapis", "Borderstone Lapis Ore", "res/blocks/borderworld/ores/borderstone_ore8.png",
-		BlockDefinition.new	(	{	hardness = 3,	resistance = 18,	sound = "stone",	tool = EBlockTool.Pickaxe,	drop = "minecraft:lapis_lazuli",	dropMin = 1,	dropMax = 4,	}	)
-	)
-	local borderstone_gravitite = registerBlock
-	(
-		"borderstone_gravitite", "Borderstone Gravitite Ore", "res/blocks/borderworld/ores/borderstone_ore12.png",
-		BlockDefinition.new	(	{	hardness = 3,	resistance = 18,	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
-	)
-	local borderstone_endothanium = registerBlock
-	(
-		"borderstone_endothanium", "Borderstone Endothanium Ore", "res/blocks/borderworld/ores/borderstone_ore16.png",
-		BlockDefinition.new	(	{	hardness = 3,	resistance = 18,	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
-	)
-	local borderite = registerBlock
-	(
-		"borderite", "Borderite", "res/blocks/borderworld/borderite.png",
-		BlockDefinition.new	(	{	hardness = -1,	resistance = 6000000,	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
-	)
 	local solidshard = registerBlock
 	(
 		"solidshard", "Solidshard", "res/blocks/borderworld/solidshard.png",
 		BlockDefinition.new	(	{	hardness = .6,	resistance = 25,	lightEmission = 15, lightBlocking = 0,	sound = "glass",	tool = EBlockTool.Pickaxe,	transparent = true,	dropNothing = true,	}	)
+	)
+	local borderstone = registerBlock
+	(
+		"borderstone", "Borderstone", "res/blocks/borderworld/borderstone.png",
+		BlockDefinition.new	(	{	hardness = 2.2,	resistance = 8,	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
 	)
 	local bordercrust = registerBlock
 	(
 		"bordercrust", "Bordercrust", "res/blocks/borderworld/bordercrust.png",
 		BlockDefinition.new	(	{	hardness = 3,	resistance = 6,	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
 	)
+	local borderstone_coal = registerBlock
+	(
+		"borderstone_coal", "Borderstone Coal Ore", "res/blocks/borderworld/ores/borderstone_ore1.png",
+		BlockDefinition.new	(	{	hardness = 3,	resistance = 8,	sound = "stone",	tool = EBlockTool.Pickaxe,	drop = "minecraft:coal"	}	)
+	)
+	local borderstone_iron = registerBlock
+	(
+		"borderstone_iron", "Borderstone Iron Ore", "res/blocks/borderworld/ores/borderstone_ore2.png",
+		BlockDefinition.new	(	{	hardness = 3,	resistance = 8,	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
+	)
+	local borderstone_gold = registerBlock
+	(
+		"borderstone_gold", "Borderstone Gold Ore", "res/blocks/borderworld/ores/borderstone_ore3.png",
+		BlockDefinition.new	(	{	hardness = 3,	resistance = 8,	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
+	)
+	local borderstone_diamond = registerBlock
+	(
+		"borderstone_diamond", "Borderstone Diamond Ore", "res/blocks/borderworld/ores/borderstone_ore6.png",
+		BlockDefinition.new	(	{	hardness = 3,	resistance = 8,	sound = "stone",	tool = EBlockTool.Pickaxe,	drop = "minecraft:diamond"	}	)
+	)
+	local borderstone_emerald = registerBlock
+	(
+		"borderstone_emerald", "Borderstone Emerald Ore", "res/blocks/borderworld/ores/borderstone_ore7.png",
+		BlockDefinition.new	(	{	hardness = 3,	resistance = 8,	sound = "stone",	tool = EBlockTool.Pickaxe,	drop = "minecraft:emerald"	}	)
+	)
+	local borderstone_lapis = registerBlock
+	(
+		"borderstone_lapis", "Borderstone Lapis Ore", "res/blocks/borderworld/ores/borderstone_ore8.png",
+		BlockDefinition.new	(	{	hardness = 3,	resistance = 8,	sound = "stone",	tool = EBlockTool.Pickaxe,	drop = "minecraft:lapis_lazuli",	dropMin = 4,	dropMax = 5,	}	)
+	)
+	local borderstone_redstone = registerBlock
+	(
+		"borderstone_redstone", "Borderstone Redstone Ore", "res/blocks/borderworld/ores/borderstone_ore4.png",
+		BlockDefinition.new	(	{	hardness = 3,	resistance = 8,	sound = "stone",	tool = EBlockTool.Pickaxe,	drop = "minecraft:redstone",	dropMin = 4,	dropMax = 5,	}	)
+	)
+	local borderite = registerBlock
+	(
+		"borderite", "Borderite", "res/blocks/borderworld/borderite.png",
+		BlockDefinition.new	(	{	hardness = -1,	resistance = 6000000,	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
+	)
 	local nethervice = registerBlock
 	(
 		"nethervice", "Nethervice", "res/blocks/nethervice.png",
-		BlockDefinition.new	(	{	hardness = .6,	resistance = 15,	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
+		BlockDefinition.new	(	{	hardness = .4,	resistance = .4,	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
 	)
 	local netherrack_iron = registerBlock
 	(
@@ -294,104 +289,32 @@ function main()
 	(
 		"tier_armor_nethervice",	{	durabilityMultiplier = 19, head = 2, torso = 6, legs = 5, feet = 2, ench = 9,	}
 	)
-	local nethervice_sword = registerItem
-	(
-		"nethervice_sword", "Nethervice Sword", "res/tools/nethervice_tools1.png",
-		ItemDefinition.new	(	{	base = EBaseItem.Weapon,	customTier = tier_nethervice,	material = EItemMaterial.Iron,	maxStackSize = 1,	fireImmune = true,	blastImmune = true	}	)
-	)
-	local nethervice_shovel = registerItem
-	(
-		"nethervice_shovel", "Nethervice Shovel", "res/tools/nethervice_tools2.png",
-		ItemDefinition.new	(	{	base = EBaseItem.Shovel,	customTier = tier_nethervice,	material = EItemMaterial.Iron,	maxStackSize = 1,	fireImmune = true,	blastImmune = true	}	)
-	)
-	local nethervice_pickaxe = registerItem
-	(
-		"nethervice_pickaxe", "Nethervice Pickaxe", "res/tools/nethervice_tools3.png",
-		ItemDefinition.new	(	{	base = EBaseItem.Pickaxe,	customTier = tier_nethervice,	material = EItemMaterial.Iron,	maxStackSize = 1,	fireImmune = true,	blastImmune = true	}	)
-	)
-	local nethervice_axe = registerItem
-	(
-		"nethervice_axe", "Nethervice Axe", "res/tools/nethervice_tools4.png",
-		ItemDefinition.new	(	{	base = EBaseItem.Hatchet,	customTier = tier_nethervice,	material = EItemMaterial.Iron,	maxStackSize = 1,	fireImmune = true,	blastImmune = true	}	)
-	)
-	local nethervice_hoe = registerItem
-	(
-		"nethervice_hoe", "Nethervice Hoe", "res/tools/nethervice_tools5.png",
-		ItemDefinition.new	(	{	base = EBaseItem.Hoe,	customTier = tier_nethervice,	material = EItemMaterial.Iron,	maxStackSize = 1,	fireImmune = true,	blastImmune = true	}	)
-	)
-	local nethervice_helmet = registerItem
-	(
-		"nethervice_helmet", "Nethervice Helmet", "res/armor/nethervice_armor1.png",
-		ItemDefinition.new	(	{	base = EBaseItem.Helmet,	armorSet = "tier_armor_nethervice",	customArmorMaterial = tier_armor_nethervice,	maxStackSize = 1,	fireImmune = true,	blastImmune = true	}	)
-	)
-	local nethervice_chestplate = registerItem
-	(
-		"nethervice_chestplate", "Nethervice Chestplate", "res/armor/nethervice_armor2.png",
-		ItemDefinition.new	(	{	base = EBaseItem.Chestplate,	armorSet = "tier_armor_nethervice",	customArmorMaterial = tier_armor_nethervice,	maxStackSize = 1,	fireImmune = true,	blastImmune = true	}	)
-	)
-	local nethervice_leggings = registerItem
-	(
-		"nethervice_leggings", "Nethervice Leggings", "res/armor/nethervice_armor3.png",
-		ItemDefinition.new	(	{	base = EBaseItem.Leggings,	armorSet = "tier_armor_nethervice",	customArmorMaterial = tier_armor_nethervice,	maxStackSize = 1,	fireImmune = true,	blastImmune = true	}	)
-	)
-	local nethervice_boots = registerItem
-	(
-		"nethervice_boots", "Nethervice Boots", "res/armor/nethervice_armor4.png",
-		ItemDefinition.new	(	{	base = EBaseItem.Boots,	armorSet = "tier_armor_nethervice",	customArmorMaterial = tier_armor_nethervice,	maxStackSize = 1,	fireImmune = true,	blastImmune = true	}	)
-	)
+	local nethervice_sword = registerItem("nethervice_sword", "Nethervice Sword", "res/tools/nethervice_tools1.png", ItemDefinition.new({ base = EBaseItem.Weapon, customTier = tier_nethervice, material = EItemMaterial.Iron, maxStackSize = 1, fireImmune = true, blastImmune = true }))
+	local nethervice_shovel = registerItem("nethervice_shovel", "Nethervice Shovel", "res/tools/nethervice_tools2.png", ItemDefinition.new({ base = EBaseItem.Shovel, customTier = tier_nethervice, material = EItemMaterial.Iron, maxStackSize = 1, fireImmune = true, blastImmune = true }))
+	local nethervice_pickaxe = registerItem("nethervice_pickaxe", "Nethervice Pickaxe", "res/tools/nethervice_tools3.png", ItemDefinition.new({ base = EBaseItem.Pickaxe, customTier = tier_nethervice, material = EItemMaterial.Iron, maxStackSize = 1, fireImmune = true, blastImmune = true }))
+	local nethervice_axe = registerItem("nethervice_axe", "Nethervice Axe", "res/tools/nethervice_tools4.png", ItemDefinition.new({ base = EBaseItem.Hatchet, customTier = tier_nethervice, material = EItemMaterial.Iron, maxStackSize = 1, fireImmune = true, blastImmune = true }))
+	local nethervice_hoe = registerItem("nethervice_hoe", "Nethervice Hoe", "res/tools/nethervice_tools5.png", ItemDefinition.new({ base = EBaseItem.Hoe, customTier = tier_nethervice, material = EItemMaterial.Iron, maxStackSize = 1, fireImmune = true, blastImmune = true }))
+	local nethervice_helmet = registerItem("nethervice_helmet", "Nethervice Helmet", "res/armor/nethervice_armor1.png", ItemDefinition.new({ base = EBaseItem.Helmet, armorSet = "tier_armor_nethervice", customArmorMaterial = tier_armor_nethervice, maxStackSize = 1, fireImmune = true, blastImmune = true }))
+	local nethervice_chestplate = registerItem("nethervice_chestplate", "Nethervice Chestplate", "res/armor/nethervice_armor2.png", ItemDefinition.new({ base = EBaseItem.Chestplate, armorSet = "tier_armor_nethervice", customArmorMaterial = tier_armor_nethervice, maxStackSize = 1, fireImmune = true, blastImmune = true }))
+	local nethervice_leggings = registerItem("nethervice_leggings", "Nethervice Leggings", "res/armor/nethervice_armor3.png", ItemDefinition.new({ base = EBaseItem.Leggings, armorSet = "tier_armor_nethervice", customArmorMaterial = tier_armor_nethervice, maxStackSize = 1, fireImmune = true, blastImmune = true }))
+	local nethervice_boots = registerItem("nethervice_boots", "Nethervice Boots", "res/armor/nethervice_armor4.png", ItemDefinition.new({ base = EBaseItem.Boots, armorSet = "tier_armor_nethervice", customArmorMaterial = tier_armor_nethervice, maxStackSize = 1, fireImmune = true, blastImmune = true }))
 	local tier_topaz = registerItemTier
 	(
-		"tier_topaz",	{	level = 4,	damage = 3,	uses = 1210,	speed = 7,	ench = 16,	}
+		"tier_topaz",	{	level = 4,	damage = 2,	uses = 1210,	speed = 7,	ench = 16,	}
 	)
 	local tier_armor_topaz = registerArmorMaterial
 	(
 		"tier_armor_topaz",	{	durabilityMultiplier = 27, head = 3, torso = 7, legs = 5, feet = 2, ench = 16,	}
 	)
-	local topaz_sword = registerItem
-	(
-		"topaz_sword", "Topaz Sword", "res/tools/topaz_tools1.png",
-		ItemDefinition.new	(	{	base = EBaseItem.Weapon,	customTier = tier_topaz,	material = EItemMaterial.Iron,	maxStackSize = 1,	}	)
-	)
-	local topaz_shovel = registerItem
-	(
-		"topaz_shovel", "Topaz Shovel", "res/tools/topaz_tools2.png",
-		ItemDefinition.new	(	{	base = EBaseItem.Shovel,	customTier = tier_topaz,	material = EItemMaterial.Iron,	maxStackSize = 1,	}	)
-	)
-	local topaz_pickaxe = registerItem
-	(
-		"topaz_pickaxe", "Topaz Pickaxe", "res/tools/topaz_tools3.png",
-		ItemDefinition.new	(	{	base = EBaseItem.Pickaxe,	customTier = tier_topaz,	material = EItemMaterial.Iron,	maxStackSize = 1,	}	)
-	)
-	local topaz_axe = registerItem
-	(
-		"topaz_axe", "Topaz Axe", "res/tools/topaz_tools4.png",
-		ItemDefinition.new	(	{	base = EBaseItem.Hatchet,	customTier = tier_topaz,	material = EItemMaterial.Iron,	maxStackSize = 1,	}	)
-	)
-	local topaz_hoe = registerItem
-	(
-		"topaz_hoe", "Topaz Hoe", "res/tools/topaz_tools5.png",
-		ItemDefinition.new	(	{	base = EBaseItem.Hoe,	customTier = tier_topaz,	material = EItemMaterial.Iron,	maxStackSize = 1,	}	)
-	)
-	local topaz_helmet = registerItem
-	(
-		"topaz_helmet", "Topaz Helmet", "res/armor/topaz_armor1.png",
-		ItemDefinition.new	(	{	base = EBaseItem.Helmet,	armorSet = "tier_armor_topaz",	customArmorMaterial = tier_armor_topaz,	maxStackSize = 1,	}	)
-	)
-	local topaz_chestplate = registerItem
-	(
-		"topaz_chestplate", "Topaz Chestplate", "res/armor/topaz_armor2.png",
-		ItemDefinition.new	(	{	base = EBaseItem.Chestplate,	armorSet = "tier_armor_topaz",	customArmorMaterial = tier_armor_topaz,	maxStackSize = 1,	}	)
-	)
-	local topaz_leggings = registerItem
-	(
-		"topaz_leggings", "Topaz Leggings", "res/armor/topaz_armor3.png",
-		ItemDefinition.new	(	{	base = EBaseItem.Leggings,	armorSet = "tier_armor_topaz",	customArmorMaterial = tier_armor_topaz,	maxStackSize = 1,	}	)
-	)
-	local topaz_boots = registerItem
-	(
-		"topaz_boots", "Topaz Boots", "res/armor/topaz_armor4.png",
-		ItemDefinition.new	(	{	base = EBaseItem.Boots,	armorSet = "tier_armor_topaz",	customArmorMaterial = tier_armor_topaz,	maxStackSize = 1,	}	)
-	)
+	local topaz_sword = registerItem("topaz_sword", "Topaz Sword", "res/tools/topaz_tools1.png", ItemDefinition.new({ base = EBaseItem.Weapon, customTier = tier_topaz, material = EItemMaterial.Iron, maxStackSize = 1 }))
+	local topaz_shovel = registerItem("topaz_shovel", "Topaz Shovel", "res/tools/topaz_tools2.png", ItemDefinition.new({ base = EBaseItem.Shovel, customTier = tier_topaz, material = EItemMaterial.Iron, maxStackSize = 1 }))
+	local topaz_pickaxe = registerItem("topaz_pickaxe", "Topaz Pickaxe", "res/tools/topaz_tools3.png", ItemDefinition.new({ base = EBaseItem.Pickaxe, customTier = tier_topaz, material = EItemMaterial.Iron, maxStackSize = 1 }))
+	local topaz_axe = registerItem("topaz_axe", "Topaz Axe", "res/tools/topaz_tools4.png", ItemDefinition.new({ base = EBaseItem.Hatchet, customTier = tier_topaz, material = EItemMaterial.Iron, maxStackSize = 1 }))
+	local topaz_hoe = registerItem("topaz_hoe", "Topaz Hoe", "res/tools/topaz_tools5.png", ItemDefinition.new({ base = EBaseItem.Hoe, customTier = tier_topaz, material = EItemMaterial.Iron, maxStackSize = 1 }))
+	local topaz_helmet = registerItem("topaz_helmet", "Topaz Helmet", "res/armor/topaz_armor1.png", ItemDefinition.new({ base = EBaseItem.Helmet, armorSet = "tier_armor_topaz", customArmorMaterial = tier_armor_topaz, maxStackSize = 1 }))
+	local topaz_chestplate = registerItem("topaz_chestplate", "Topaz Chestplate", "res/armor/topaz_armor2.png", ItemDefinition.new({ base = EBaseItem.Chestplate, armorSet = "tier_armor_topaz", customArmorMaterial = tier_armor_topaz, maxStackSize = 1 }))
+	local topaz_leggings = registerItem("topaz_leggings", "Topaz Leggings", "res/armor/topaz_armor3.png", ItemDefinition.new({ base = EBaseItem.Leggings, armorSet = "tier_armor_topaz", customArmorMaterial = tier_armor_topaz, maxStackSize = 1 }))
+	local topaz_boots = registerItem("topaz_boots", "Topaz Boots", "res/armor/topaz_armor4.png", ItemDefinition.new({ base = EBaseItem.Boots, armorSet = "tier_armor_topaz", customArmorMaterial = tier_armor_topaz, maxStackSize = 1 }))
 	local tier_uranium = registerItemTier
 	(
 		"tier_uranium",	{	level = 8,	damage = 7,	uses = 5375,	speed = 11,	ench = 22,	}
@@ -400,51 +323,15 @@ function main()
 	(
 		"tier_armor_uranium",	{	durabilityMultiplier = 84, head = 6, torso = 8, legs = 6, feet = 6, ench = 25,	}
 	)
-	local uranium_sword = registerItem
-	(
-		"uranium_sword", "Uranium Sword", "res/tools/uranium_tools1.png",
-		ItemDefinition.new	(	{	base = EBaseItem.Weapon,	customTier = tier_uranium,	material = EItemMaterial.Iron,	maxStackSize = 1,	}	)
-	)
-	local uranium_shovel = registerItem
-	(
-		"uranium_shovel", "Uranium Shovel", "res/tools/uranium_tools2.png",
-		ItemDefinition.new	(	{	base = EBaseItem.Shovel,	customTier = tier_uranium,	material = EItemMaterial.Iron,	maxStackSize = 1,	}	)
-	)
-	local uranium_pickaxe = registerItem
-	(
-		"uranium_pickaxe", "Uranium Pickaxe", "res/tools/uranium_tools3.png",
-		ItemDefinition.new	(	{	base = EBaseItem.Pickaxe,	customTier = tier_uranium,	material = EItemMaterial.Iron,	maxStackSize = 1,	}	)
-	)
-	local uranium_axe = registerItem
-	(
-		"uranium_axe", "Uranium Axe", "res/tools/uranium_tools4.png",
-		ItemDefinition.new	(	{	base = EBaseItem.Hatchet,	customTier = tier_uranium,	material = EItemMaterial.Iron,	maxStackSize = 1,	}	)
-	)
-	local uranium_hoe = registerItem
-	(
-		"uranium_hoe", "Uranium Hoe", "res/tools/uranium_tools5.png",
-		ItemDefinition.new	(	{	base = EBaseItem.Hoe,	customTier = tier_uranium,	material = EItemMaterial.Iron,	maxStackSize = 1,	}	)
-	)
-	local uranium_helmet = registerItem
-	(
-		"uranium_helmet", "Uranium Helmet", "res/armor/uranium_armor1.png",
-		ItemDefinition.new	(	{	base = EBaseItem.Helmet,	armorSet = "tier_armor_uranium",	customArmorMaterial = tier_armor_uranium,	maxStackSize = 1,	}	)
-	)
-	local uranium_chestplate = registerItem
-	(
-		"uranium_chestplate", "Uranium Chestplate", "res/armor/uranium_armor2.png",
-		ItemDefinition.new	(	{	base = EBaseItem.Chestplate,	armorSet = "tier_armor_uranium",	customArmorMaterial = tier_armor_uranium,	maxStackSize = 1,	}	)
-	)
-	local uranium_leggings = registerItem
-	(
-		"uranium_leggings", "Uranium Leggings", "res/armor/uranium_armor3.png",
-		ItemDefinition.new	(	{	base = EBaseItem.Leggings,	armorSet = "tier_armor_uranium",	customArmorMaterial = tier_armor_uranium,	maxStackSize = 1,	}	)
-	)
-	local uranium_boots = registerItem
-	(
-		"uranium_boots", "Uranium Boots", "res/armor/uranium_armor4.png",
-		ItemDefinition.new	(	{	base = EBaseItem.Boots,	armorSet = "tier_armor_uranium",	customArmorMaterial = tier_armor_uranium,	maxStackSize = 1,	}	)
-	)
+	local uranium_sword = registerItem("uranium_sword", "Uranium Sword", "res/tools/uranium_tools1.png", ItemDefinition.new({ base = EBaseItem.Weapon, customTier = tier_uranium, material = EItemMaterial.Iron, maxStackSize = 1 }))
+	local uranium_shovel = registerItem("uranium_shovel", "Uranium Shovel", "res/tools/uranium_tools2.png", ItemDefinition.new({ base = EBaseItem.Shovel, customTier = tier_uranium, material = EItemMaterial.Iron, maxStackSize = 1 }))
+	local uranium_pickaxe = registerItem("uranium_pickaxe", "Uranium Pickaxe", "res/tools/uranium_tools3.png", ItemDefinition.new({ base = EBaseItem.Pickaxe, customTier = tier_uranium, material = EItemMaterial.Iron, maxStackSize = 1 }))
+	local uranium_axe = registerItem("uranium_axe", "Uranium Axe", "res/tools/uranium_tools4.png", ItemDefinition.new({ base = EBaseItem.Hatchet, customTier = tier_uranium, material = EItemMaterial.Iron, maxStackSize = 1 }))
+	local uranium_hoe = registerItem("uranium_hoe", "Uranium Hoe", "res/tools/uranium_tools5.png", ItemDefinition.new({ base = EBaseItem.Hoe, customTier = tier_uranium, material = EItemMaterial.Iron, maxStackSize = 1 }))
+	local uranium_helmet = registerItem("uranium_helmet", "Uranium Helmet", "res/armor/uranium_armor1.png", ItemDefinition.new({ base = EBaseItem.Helmet, armorSet = "tier_armor_uranium", customArmorMaterial = tier_armor_uranium, maxStackSize = 1 }))
+	local uranium_chestplate = registerItem("uranium_chestplate", "Uranium Chestplate", "res/armor/uranium_armor2.png", ItemDefinition.new({ base = EBaseItem.Chestplate, armorSet = "tier_armor_uranium", customArmorMaterial = tier_armor_uranium, maxStackSize = 1 }))
+	local uranium_leggings = registerItem("uranium_leggings", "Uranium Leggings", "res/armor/uranium_armor3.png", ItemDefinition.new({ base = EBaseItem.Leggings, armorSet = "tier_armor_uranium", customArmorMaterial = tier_armor_uranium, maxStackSize = 1 }))
+	local uranium_boots = registerItem("uranium_boots", "Uranium Boots", "res/armor/uranium_armor4.png", ItemDefinition.new({ base = EBaseItem.Boots, armorSet = "tier_armor_uranium", customArmorMaterial = tier_armor_uranium, maxStackSize = 1 }))
 	local topaz = registerItem
 	(
 		"topaz", "Topaz", "res/items/topaz",
@@ -468,17 +355,17 @@ function main()
 	local green_apple = registerItem
 	(
 		"green_apple", "Green Apple", "res/items/food/green_apple1",
-		ItemDefinition.new	(	{	base = EBaseItem.Food_Fruit,	nutrition = 2,	saturationMod = .45,	isMeat = false,	}	)
+		ItemDefinition.new	(	{	base = EBaseItem.Food_Fruit,	nutrition = 3,	saturationMod = .5,	isMeat = false,	}	)
 	)
 	local diamond_apple = registerItem
 	(
 		"diamond_apple", "Diamond Apple", "res/items/food/green_apple2",
-		ItemDefinition.new	(	{	base = EBaseItem.Food_Fruit,	nutrition = 2,	saturationMod = 1.1,	canAlwaysEat = true,	isMeat = false,	}	)
+		ItemDefinition.new	(	{	base = EBaseItem.Food_Fruit,	nutrition = 3,	saturationMod = 1.1,	canAlwaysEat = true,	isMeat = false,	}	)
 	)
 	local apple_pie = registerItem
 	(
 		"apple_pie", "Apple Pie", "res/items/food/apple_pie",
-		ItemDefinition.new	(	{	base = EBaseItem.Food_Fruit,	nutrition = 8,	saturationMod = .85,	isMeat = false,	}	)
+		ItemDefinition.new	(	{	base = EBaseItem.Food_Bread,	nutrition = 8,	saturationMod = .85,	isMeat = false,	}	)
 	)
 	local chicken_dinner = registerItem
 	(
@@ -594,7 +481,7 @@ function main()
 		},
 		{g = "vestige:green_apple", s = "minecraft:sugar", w = "minecraft:wheat", a = "minecraft:apple"},
 		"vestige:apple_pie",
-		{count = 1, group = ERecipeGroup.Food}
+		{count = 2, group = ERecipeGroup.Food}
 	)
 	registerShapedRecipe
 	(
@@ -616,41 +503,6 @@ function main()
 		{r = "minecraft:rotten_flesh"},
 		"vestige:garbage",
 		{count = 4, group = ERecipeGroup.Structure}
-	)
-	registerShapedRecipe
-	(
-		"recipe_topaz_formation",
-		{
-			"tt",
-			"tt"
-		},
-		{t = "vestige:topaz"},
-		"vestige:topaz_formation",
-		{count = 4, group = ERecipeGroup.Structure}
-	)
-	registerShapedRecipe
-	(
-		"recipe_topaz_block",
-		{
-			"ttt",
-			"ttt",
-			"ttt"
-		},
-		{t = "vestige:topaz"},
-		"vestige:topaz_block",
-		{count = 1, group = ERecipeGroup.Structure}
-	)
-	registerShapedRecipe
-	(
-		"recipe_uranium_block",
-		{
-			"uuu",
-			"uuu",
-			"uuu"
-		},
-		{u = "vestige:uranium"},
-		"vestige:uranium_block",
-		{count = 1, group = ERecipeGroup.Structure}
 	)
 	registerShapelessRecipe
 	(
@@ -705,7 +557,50 @@ function main()
 		"vestige:winter_wood_fencegate",
 		{count = 6, group = ERecipeGroup.Structure}
 	)
-	
+	registerShapedRecipe
+	(
+		"recipe_sand_brick",
+		{
+			"ss",
+			"ss"
+		},
+		{s = "minecraft:sand"},
+		"vestige:sand_brick",
+		{count = 4, group = ERecipeGroup.Structure}
+	)
+	registerShapedRecipe
+	(
+		"recipe_sand_brick_fence",
+		{
+			"sts",
+			"sts"
+		},
+		{s = "vestige:sand_brick",	t = "minecraft:stick"},
+		"vestige:sand_brick_fence",
+		{count = 6, group = ERecipeGroup.Structure}
+	)
+	registerShapedRecipe
+	(
+		"recipe_sand_brick_slab",
+		{
+			"sss",
+		},
+		{s = "vestige:sand_brick"},
+		"vestige:sand_brick_slab",
+		{count = 6, group = ERecipeGroup.Structure}
+	)
+	registerShapedRecipe
+	(
+		"recipe_sand_brick_stairs",
+		{
+			"s  ",
+			"ss ",
+			"sss"
+		},
+		{s = "vestige:sand_brick"},
+		"vestige:sand_brick_stairs",
+		{count = 6, group = ERecipeGroup.Structure}
+	)
 	registerShapedRecipe
 	(
 		"recipe_redstone_brick",
@@ -804,78 +699,6 @@ function main()
 		"vestige:blazing_brick_fence",
 		{count = 6, group = ERecipeGroup.Structure}
 	)
-	registerShapelessRecipe
-	(
-		"recipe_topaz",
-		{
-			"vestige:topaz_block"
-		},
-		"vestige:topaz",
-		{count = 9, group = ERecipeGroup.Decoration}
-	)
-	registerShapelessRecipe
-	(
-		"recipe_uranium",
-		{
-			"vestige:uranium_block"
-		},
-		"vestige:uranium",
-		{count = 9, group = ERecipeGroup.Decoration}
-	)
-	registerShapelessRecipe
-	(
-		"recipe_depleted_uranium",
-		{
-			"vestige:depleted_uranium",
-			"minecraft:redstone"
-		},
-		"vestige:uranium",
-		{count = 1, group = ERecipeGroup.Decoration}
-	)
-	registerShapedRecipe
-	(
-		"recipe_mush_block",
-		{
-			"aa",
-			"aa"
-		},
-		{a = "minecraft:rotten_flesh"},
-		"vestige:mush_block",
-		{count = 4, group = ERecipeGroup.Structure}
-	)
-	registerShapedRecipe
-	(
-		"recipe_packed_flint",
-		{
-			"ff",
-			"ff"
-		},
-		{f = "minecraft:flint"},
-		"vestige:packed_flint",
-		{count = 4, group = ERecipeGroup.Structure}
-	)
-	registerShapedRecipe
-	(
-		"recipe_apple_leaves",
-		{
-			"aa",
-			"aa"
-		},
-		{a = "minecraft:apple"},
-		"vestige:apple_leaves",
-		{count = 4, group = ERecipeGroup.Structure}
-	)
-	registerShapedRecipe
-	(
-		"recipe_green_apple_leaves",
-		{
-			"aa",
-			"aa"
-		},
-		{a = "vestige:green_apple"},
-		"vestige:green_apple_leaves",
-		{count = 4, group = ERecipeGroup.Structure}
-	)
 	registerShapedRecipe
 	(
 		"recipe_sleeping_sandstone",
@@ -911,47 +734,108 @@ function main()
 	)
 	registerShapedRecipe
 	(
-		"recipe_sand_brick",
+		"recipe_mush_block",
 		{
-			"ss",
-			"ss"
+			"aa",
+			"aa"
 		},
-		{s = "minecraft:sand"},
-		"vestige:sand_brick",
+		{a = "minecraft:rotten_flesh"},
+		"vestige:mush_block",
 		{count = 4, group = ERecipeGroup.Structure}
 	)
 	registerShapedRecipe
 	(
-		"recipe_sand_brick_fence",
+		"recipe_packed_flint",
 		{
-			"sts",
-			"sts"
+			"ff",
+			"ff"
 		},
-		{s = "vestige:sand_brick",	t = "minecraft:stick"},
-		"vestige:sand_brick_fence",
-		{count = 6, group = ERecipeGroup.Structure}
+		{f = "minecraft:flint"},
+		"vestige:packed_flint",
+		{count = 4, group = ERecipeGroup.Structure}
 	)
 	registerShapedRecipe
 	(
-		"recipe_sand_brick_slab",
+		"recipe_apple_leaves",
 		{
-			"sss",
+			"aaa",
+			"aaa",
+			"aaa"
 		},
-		{s = "vestige:sand_brick"},
-		"vestige:sand_brick_slab",
-		{count = 6, group = ERecipeGroup.Structure}
+		{a = "minecraft:wheat_seeds"},
+		"vestige:apple_leaves",
+		{count = 1, group = ERecipeGroup.Structure}
 	)
 	registerShapedRecipe
 	(
-		"recipe_sand_brick_stairs",
+		"recipe_green_apple_leaves",
 		{
-			"s  ",
-			"ss ",
-			"sss"
+			"aa",
+			"aa"
 		},
-		{s = "vestige:sand_brick"},
-		"vestige:sand_brick_stairs",
-		{count = 6, group = ERecipeGroup.Structure}
+		{a = "minecraft:wheat_seeds"},
+		"vestige:green_apple_leaves",
+		{count = 4, group = ERecipeGroup.Structure}
+	)
+	registerShapelessRecipe
+	(
+		"recipe_topaz_formation",
+		{
+			"vestige:topaz",
+		},
+		"vestige:topaz_formation",
+		{count = 1, group = ERecipeGroup.Structure}
+	)
+	registerShapedRecipe
+	(
+		"recipe_topaz_block",
+		{
+			"tt",
+			"tt",
+		},
+		{t = "vestige:topaz"},
+		"vestige:topaz_block",
+		{count = 1, group = ERecipeGroup.Structure}
+	)
+	registerShapedRecipe
+	(
+		"recipe_uranium_block",
+		{
+			"uuu",
+			"uuu",
+			"uuu"
+		},
+		{u = "vestige:uranium"},
+		"vestige:uranium_block",
+		{count = 1, group = ERecipeGroup.Structure}
+	)
+	registerShapelessRecipe
+	(
+		"recipe_topaz",
+		{
+			"vestige:topaz_block"
+		},
+		"vestige:topaz",
+		{count = 4, group = ERecipeGroup.Decoration}
+	)
+	registerShapelessRecipe
+	(
+		"recipe_uranium",
+		{
+			"vestige:uranium_block"
+		},
+		"vestige:uranium",
+		{count = 9, group = ERecipeGroup.Decoration}
+	)
+	registerShapelessRecipe
+	(
+		"recipe_depleted_uranium",
+		{
+			"vestige:depleted_uranium",
+			"minecraft:redstone"
+		},
+		"vestige:uranium",
+		{count = 1, group = ERecipeGroup.Decoration}
 	)
 	registerShapedRecipe
 	(
@@ -1081,7 +965,7 @@ function main()
 			"t",
 			"s"
 		},
-		{t = "vestige:topaz", s = "minecraft:stick"},
+		{t = "vestige:topaz_block", s = "minecraft:stick"},
 		"vestige:topaz_sword",
 		{count = 1, group = ERecipeGroup.Tool}
 	)
@@ -1093,7 +977,7 @@ function main()
 			"s",
 			"s"
 		},
-		{t = "vestige:topaz", s = "minecraft:stick"},
+		{t = "vestige:topaz_block", s = "minecraft:stick"},
 		"vestige:topaz_shovel",
 		{count = 1, group = ERecipeGroup.Tool}
 	)
@@ -1105,7 +989,7 @@ function main()
 			" s ",
 			" s "
 		},
-		{t = "vestige:topaz", s = "minecraft:stick"},
+		{t = "vestige:topaz_block", s = "minecraft:stick"},
 		"vestige:topaz_pickaxe",
 		{count = 1, group = ERecipeGroup.Tool}
 	)
@@ -1117,7 +1001,7 @@ function main()
 			"st",
 			"s "
 		},
-		{t = "vestige:topaz", s = "minecraft:stick"},
+		{t = "vestige:topaz_block", s = "minecraft:stick"},
 		"vestige:topaz_axe",
 		{count = 1, group = ERecipeGroup.Tool}
 	)
@@ -1129,7 +1013,7 @@ function main()
 			"s ",
 			"s "
 		},
-		{t = "vestige:topaz", s = "minecraft:stick"},
+		{t = "vestige:topaz_block", s = "minecraft:stick"},
 		"vestige:topaz_hoe",
 		{count = 1, group = ERecipeGroup.Tool}
 	)
@@ -1138,9 +1022,9 @@ function main()
 		"recipe_topaz_helmet",
 		{
 			"ttt",
-			"t t"
+			"c c"
 		},
-		{t = "vestige:topaz"},
+		{t = "vestige:topaz_block",	c = "vestige:topaz"},
 		"vestige:topaz_helmet",
 		{count = 1, group = ERecipeGroup.Armour}
 	)
@@ -1148,11 +1032,11 @@ function main()
 	(
 		"recipe_topaz_chestplate",
 		{
-			"t t",
+			"c c",
 			"ttt",
-			"ttt"
+			"ctc"
 		},
-		{t = "vestige:topaz"},
+		{t = "vestige:topaz_block",	c = "vestige:topaz"},
 		"vestige:topaz_chestplate",
 		{count = 1, group = ERecipeGroup.Armour}
 	)
@@ -1160,11 +1044,11 @@ function main()
 	(
 		"recipe_topaz_leggings",
 		{
-			"ttt",
-			"t t",
+			"tct",
+			"c c",
 			"t t"
 		},
-		{t = "vestige:topaz"},
+		{t = "vestige:topaz_block", c = "vestige:topaz"},
 		"vestige:topaz_leggings",
 		{count = 1, group = ERecipeGroup.Armour}
 	)
@@ -1172,10 +1056,10 @@ function main()
 	(
 		"recipe_topaz_boots",
 		{
-			"t t",
-			"t t",
+			"c c",
+			"c c",
 		},
-		{t = "vestige:topaz"},
+		{t = "vestige:topaz_block",	c = "vestige:topaz"},
 		"vestige:topaz_boots",
 		{count = 1, group = ERecipeGroup.Armour}
 	)
@@ -1382,9 +1266,9 @@ function main()
 			rain = true,
 			temperature = .7,
 			downfall = .93,
-			size = 384,
+			size = 480,
 			scale = 1.2,
-			frequency = 4,
+			frequency = 6,
 			depth = 0.33,
 			grassCount = 2,
 			flowerCount = 1,
@@ -1403,14 +1287,14 @@ function main()
 			grassColor = 0xB5FFF8,
 			foliageColor = 0xC7FFF9,
 			waterColor = 0x4F8EE0,
-			skyColor = 0x75BFFF,
+			skyColor = 0x8AC8FF,
 			snow = true,
 			rain = true,
 			temperature = -.67,
 			downfall = .22,
-			size = 384,
+			size = 480,
 			scale = .2,
-			frequency = 4,
+			frequency = 6,
 			depth = 0.33,
 			grassCount = 1,
 			flowerCount = 0,
@@ -1428,14 +1312,14 @@ function main()
 			grassColor = 0xBAA67F,
 			foliageColor = 0xBAA67F,
 			waterColor = 0xBAA67F,
-			skyColor = 0x08679F,
+			skyColor = 0x7DCFFF,
 			snow = false,
 			rain = true,
 			temperature = .82,
 			downfall = .05,
-			size = 384,
+			size = 480,
 			scale = .7,
-			frequency = 4,
+			frequency = 6,
 			depth = 0.33,
 			grassCount = 2,
 			flowerCount = 0,
@@ -1462,7 +1346,7 @@ function main()
 			scale = .225,
 			frequency = 7,
 			depth = 0.33,
-			grassCount = 2,
+			grassCount = 1,
 			flowerCount = 0,
 			sandCount = 0,
 			deadBushCoumt = 0,
@@ -1498,6 +1382,8 @@ function main()
 			--ceilingMargin = 132,
 			--hasCeiling = true,
 			--ultraWarm = true,
+			cloudHeight = 160,
+			fogColor = 0x5B2D7A,
 			terrain =
 			{
 				--baseDepth = 2,

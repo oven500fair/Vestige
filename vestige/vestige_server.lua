@@ -5,9 +5,9 @@ function main()
 		{
 			biomes = {	"vestige:borderworld_biome"	},
 			dimensions  = {	"vestige:borderworld"	},
-			count = 4,
+			count = 3,
 			chance = 1,
-			placement = {	mode = "surface",	ground = {	"vestige:sleeping_sand"	}	},
+			placement = {	mode = "surface",	ground = {	"vestige:sleeping_sand",	"vestige:bordercrust"	}	},
 			place = function(world)
 				local spikebulb = world:block("vestige:spikebulb")
 				world:set(0, 0, 0, spikebulb)
@@ -47,24 +47,22 @@ function main()
 			biomes = {	"vestige:borderworld_biome"	},
 			dimensions  = {	"vestige:borderworld"	},
 			count = 1,
-			chance = .075,
+			chance = .05,
 			placement = {	mode = "surface",	ground = {	"vestige:sleeping_sand"	}	},
 			place = function(world)
-				local chest = world:block("minecraft:chest")
 				local sandstone = world:block("vestige:sleeping_sandstone")
-				local Height = world:randomInt(4, 10)
+				local Height = world:randomInt(7, 10)
 				
 				for worldY = -3, Height do
 					radius = Height - worldY
 					for worldX = -radius, radius do
 						for worldZ = -radius, radius do
-							if radius > (worldX + worldZ + worldY) or -radius < (worldX + worldZ + worldY)  then
+							if radius == worldZ or -radius == worldZ or radius == worldX or -radius == worldX then
 								world:set(worldX, worldY, worldZ, sandstone)
 							end
 						end
 					end
 				end
-				world:set(0, Height + 1, 0, chest)
 			end
 		}
 	)
@@ -156,7 +154,7 @@ function main()
 			placement = {	mode = "surface",	ground = {	"minecraft:oak_leaves",	"vestige:winter_leaves"	}	},
 			place = function(world)
 				local apple_leaves = world:block("vestige:apple_leaves")
-				world:set(0, 0, 0, apple_leaves)
+				world:set(0, -1, 0, apple_leaves)
 			end
 		}
 	)
@@ -165,12 +163,12 @@ function main()
 		"ft_green_apple_leaves",
 		{
 			dimensions  = {	"minecraft:overworld"	},
-			count = 4,
+			count = 5,
 			chance = 1,
 			placement = {	mode = "surface",	ground = {	"minecraft:oak_leaves",	"vestige:winter_leaves"	}	},
 			place = function(world)
 				local green_apple_leaves = world:block("vestige:green_apple_leaves")
-				world:set(0, 0, 0, green_apple_leaves)
+				world:set(0, -1, 0, green_apple_leaves)
 			end
 		}
 	)
@@ -180,10 +178,10 @@ function main()
 		"vestige:topaz_formation",
 		{
 			target = "minecraft:stone",
-			size = 9,
+			size = 8,
 			yMin = 2,
-			yMax = 35,
-			count = 15,
+			yMax = 40,
+			count = 13,
 			dimension = 0,
 		}
 	)
@@ -193,24 +191,11 @@ function main()
 		"vestige:packed_flint",
 		{
 			target = "minecraft:stone",
-			size = 15,
-			yMin = 45,
+			size = 8,
+			yMin = 40,
 			yMax = 60,
-			count = 12,
+			count = 8,
 			dimension = 0,
-		}
-	)
-	registerOreFeature
-	(
-		"ft_flint_nether_generation",
-		"vestige:packed_flint",
-		{
-			target = "minecraft:netherrack",
-			size = 20,
-			yMin = 100,
-			yMax = 124,
-			count = 7,
-			dimension = -1,
 		}
 	)
 	registerOreFeature
@@ -293,14 +278,27 @@ function main()
 	)
 	registerOreFeature
 	(
+		"ft_solidshard_borderworld_generation",
+		"vestige:solidshard",
+		{
+			target = "vestige:borderstone",
+			size = 7,
+			yMin = 5,
+			yMax = 85,
+			count = 12,
+			dimension = 5,
+		}
+	)
+	registerOreFeature
+	(
 		"ft_flint_borderworld_generation",
 		"vestige:packed_flint",
 		{
 			target = "vestige:borderstone",
-			size = 15,
+			size = 7,
 			yMin = 60,
-			yMax = 90,
-			count = 15,
+			yMax = 85,
+			count = 12,
 			dimension = 5,
 		}
 	)
@@ -310,10 +308,10 @@ function main()
 		"vestige:borderstone_coal",
 		{
 			target = "vestige:borderstone",
-			size = 15,
-			yMin = 45,
-			yMax = 90,
-			count = 15,
+			size = 14,
+			yMin = 5,
+			yMax = 85,
+			count = 16,
 			dimension = 5,
 		}
 	)
@@ -323,10 +321,10 @@ function main()
 		"vestige:borderstone_iron",
 		{
 			target = "vestige:borderstone",
-			size = 15,
-			yMin = 10,
-			yMax = 90,
-			count = 35,
+			size = 13,
+			yMin = 5,
+			yMax = 85,
+			count = 28,
 			dimension = 5,
 		}
 	)
@@ -336,10 +334,36 @@ function main()
 		"vestige:borderstone_gold",
 		{
 			target = "vestige:borderstone",
-			size = 12,
-			yMin = 10,
-			yMax = 55,
-			count = 24,
+			size = 13,
+			yMin = 5,
+			yMax = 85,
+			count = 25,
+			dimension = 5,
+		}
+	)
+	registerOreFeature
+	(
+		"ft_borderstone_lapis_generation",
+		"vestige:borderstone_lapis",
+		{
+			target = "vestige:borderstone",
+			size = 10,
+			yMin = 5,
+			yMax = 70,
+			count = 12,
+			dimension = 5,
+		}
+	)
+	registerOreFeature
+	(
+		"ft_borderstone_redstone_generation",
+		"vestige:borderstone_redstone",
+		{
+			target = "vestige:borderstone",
+			size = 13,
+			yMin = 5,
+			yMax = 70,
+			count = 12,
 			dimension = 5,
 		}
 	)
@@ -350,9 +374,9 @@ function main()
 		{
 			target = "vestige:borderstone",
 			size = 6,
-			yMin = 3,
+			yMin = 5,
 			yMax = 35,
-			count = 16,
+			count = 15,
 			dimension = 5,
 		}
 	)
@@ -363,8 +387,8 @@ function main()
 		{
 			target = "vestige:borderstone",
 			size = 3,
-			yMin = 3,
-			yMax = 50,
+			yMin = 5,
+			yMax = 60,
 			count = 50,
 			dimension = 5,
 		}
@@ -375,9 +399,9 @@ function main()
 		"vestige:topaz_formation",
 		{
 			target = "vestige:borderstone",
-			size = 10,
-			yMin = 3,
-			yMax = 45,
+			size = 13,
+			yMin = 5,
+			yMax = 60,
 			count = 20,
 			dimension = 5,
 		}
@@ -388,7 +412,7 @@ function main()
 		"vestige:borderite",
 		{
 			target = "vestige:borderstone",
-			size = 30,
+			size = 35,
 			yMin = 0,
 			yMax = 2,
 			count = 45,
