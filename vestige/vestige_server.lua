@@ -5,14 +5,21 @@ function main()
 		{
 			biomes = {	"vestige:borderworld_biome"	},
 			dimensions  = {	"vestige:borderworld"	},
-			count = 1,
-			chance = .045,
+			count = 8,
+			chance = 1,
 			placement = {	mode = "surface",	ground = {	"vestige:sleeping_sand"	}	},
 			place = function(world)
 				local sandstone = world:block("vestige:sleeping_sandstone")
-				local Height = world:randomInt(7, 10)
+				local Height = world:randomInt(2, 12)
+				local originHeight = -3
+				local originRadius = Height - originHeight
+				for worldX = -originRadius, originRadius, 3  do
+					for worldZ = -originRadius, originRadius, 3 do
+						if world:isAir(worldX, originHeight, worldZ) then return end
+					end
+				end
 				
-				for worldY = -3, Height do
+				for worldY = originHeight, Height do
 					local radius = Height - worldY
 					for worldX = -radius, radius do
 						for worldZ = -radius, radius do
@@ -32,8 +39,8 @@ function main()
 			biomes = {	"vestige:borderworld_biome"	},
 			dimensions  = {	"vestige:borderworld"	},
 			count = 2,
-			chance = .08,
-			placement = {	mode = "surface",	ground = {	"vestige:sleeping_sand"	}	},
+			chance = .1,
+			placement = {	mode = "surface",	ground = {	"vestige:sleeping_sand",	"vestige:bordercrust"	}	},
 			place = function(world)
 				local solidshard = world:block("vestige:solidshard")
 				local size = world:randomInt(3, 5)
@@ -42,7 +49,42 @@ function main()
 						for worldZ = -size, size do
 							if size * size > (worldX * worldX + worldZ * worldZ + worldY * worldY) then
 								if world:randomInt(0, 2) == 2 then
-								world:set(worldX, worldY - 3, worldZ, solidshard)
+								world:set(worldX, worldY - size, worldZ, solidshard)
+								end
+							end
+						end
+					end
+				end
+			end
+		}
+	)
+	local ft_glowing_sphere = registerFeature
+	(
+		"ft_glowing_sphere",
+		{
+			biomes = {	"vestige:deepzone_biome"	},
+			dimensions  = {	"vestige:deepzone"	},
+			count = 3,
+			chance = .5,
+			placement = {	mode = "surface",	ground = {	"minecraft:white_stone"	}	},
+			place = function(world)
+				local solidshard = world:block("vestige:solidshard")
+				local glowstone = world:block("minecraft:glowstone")
+				local glowing_nustone = world:block("minecraft:glowing_nustone")
+				local size = world:randomInt(5, 7)
+				for worldY = -size, size do
+					for worldX = -size, size do
+						for worldZ = -size, size do
+							if size * size > (worldX * worldX + worldZ * worldZ + worldY * worldY) then
+								local randomBlock = world:randomInt(0, 6)
+								if randomBlock == 4 then
+								world:set(worldX, worldY - size, worldZ, solidshard)
+								end
+								if randomBlock == 5 then
+								world:set(worldX, worldY - size, worldZ, glowstone)
+								end
+								if randomBlock == 6 then
+								world:set(worldX, worldY - size, worldZ, glowing_nustone)
 								end
 							end
 						end
@@ -126,8 +168,8 @@ function main()
 			chance = 1,
 			placement = {	mode = "surface",	ground = {	"minecraft:grass_block"	}	},
 			place = function(world)
-				local zblock = world:block("vestige:grown_wheat")
-				world:set(0, 0, 0, zblock)
+				local grown_wheat = world:block("vestige:grown_wheat")
+				world:set(0, 0, 0, grown_wheat)
 			end
 		}
 	)
@@ -410,27 +452,14 @@ function main()
 			dimension = 13,
 		}
 	)
-	
 	registerTreeFeature
 	(
 		"ft_limeforest_tree_small",
 		"oak",
 		{
 			biome = "vestige:limeforest",
-			count = 3,
+			count = 4,
 			height = 4,
-			trunk = "minecraft:oak_log",
-			leaves = "minecraft:oak_leaves",
-		}
-	)
-	registerTreeFeature
-	(
-		"ft_limeforest_tree_medium",
-		"oak",
-		{
-			biome = "vestige:limeforest",
-			count = 2,
-			height = 5,
 			trunk = "minecraft:oak_log",
 			leaves = "minecraft:oak_leaves",
 		}
@@ -441,8 +470,8 @@ function main()
 		"oak",
 		{
 			biome = "vestige:limeforest",
-			count = 1,
-			height = 6,
+			count = 2,
+			height = 5,
 			trunk = "minecraft:oak_log",
 			leaves = "minecraft:oak_leaves",
 		}
@@ -489,16 +518,13 @@ function main()
 		"ItemCompleteUseEvent", function(event)
 			if event.itemId ~= "vestige:synth_pearl" then return end
 			event.player:addEffect(Effect.Strength, 700, 2)
-			if math.random(1, 10) ~= 5 then
-			event.player:addEffect(Effect.Hunger, 500, 2)
-			end
 		end
 	)
 	registerEvent
 	(
 		"ItemCompleteUseEvent", function(event)
 			if event.itemId ~= "vestige:diamond_apple" then return end
-			event.player:addEffect(Effect.Absorption, 400, 5)
+			event.player:addEffect(Effect.Absorption, 400, 3)
 			event.player:addEffect(Effect.Regeneration, 100, 1)
 		end
 	)
@@ -506,10 +532,12 @@ function main()
 	(
 		"BlockUseEvent", function(event)
 			if event.block.id ~= "vestige:health_station" then return end
-			event.player:addEffect(Effect.Weakness, 160, 3)
-			event.player:addEffect(Effect.Slowness, 80, 2)
+			if event.player:getHealth(event.player) >= 20 then 
+			event.player:sendMessage("Health Full!")
+			else
+			event.player:addEffect(Effect.Slowness, 70, 2)
 			event.player:heal(1)
-			--event.player:giveExp(50)
+			end
 		end
 	)
 	registerEvent
@@ -518,27 +546,12 @@ function main()
 			if event.slot == 36 and not event.player:hasEffect(Effect.FireResistance) and getIdFromString("vestige:nethervice_boots") == event.item.id then
 				event.player:addEffect(Effect.FireResistance, 100, 0)
 			end
-		end
-	)
-	registerEvent
-	(
-		"ItemTickEvent", function(event)
 			if event.slot == 37 and not event.player:hasEffect(Effect.FireResistance) and getIdFromString("vestige:nethervice_leggings") == event.item.id then
 				event.player:addEffect(Effect.FireResistance, 100, 0)
 			end
-		end
-	)
-	registerEvent
-	(
-		"ItemTickEvent", function(event)
 			if event.slot == 38 and not event.player:hasEffect(Effect.FireResistance) and getIdFromString("vestige:nethervice_chestplate") == event.item.id then
 				event.player:addEffect(Effect.FireResistance, 100, 0)
 			end
-		end
-	)
-	registerEvent
-	(
-		"ItemTickEvent", function(event)
 			if event.slot == 39 and not event.player:hasEffect(Effect.FireResistance) and getIdFromString("vestige:nethervice_helmet") == event.item.id then
 				event.player:addEffect(Effect.FireResistance, 100, 0)
 			end

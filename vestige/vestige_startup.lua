@@ -62,7 +62,7 @@ function main()
 	local winter_leaves = registerBlock
 	(
 		"winter_leaves", "Winter Leaves", "res/blocks/winter_leaves.png",
-		BlockDefinition.new	(	{	hardness = .15,	resistance = 0,	sound = "grass",	tool = EBlockTool.Hoe,	transparent = true,	}	)
+		BlockDefinition.new	(	{	hardness = .15,	resistance = 0,	sound = "grass",	tool = EBlockTool.Hoe,	transparent = true,	drop = "vestige:winter_sapling",	dropChance = .33	}	)
 	)
 	local apple_leaves = registerBlock
 	(
@@ -72,7 +72,7 @@ function main()
 	local green_apple_leaves = registerBlock
 	(
 		"green_apple_leaves", "Green Apple Leaves", "res/blocks/plants/green_apple_leaves.png",
-		BlockDefinition.new	(	{	hardness = .15,	resistance = 0,	sound = "grass",	tool = EBlockTool.Hoe,	drop = "vestige:green_apple",	transparent = true,	}	)
+		BlockDefinition.new	(	{	hardness = .15,	resistance = 0,	sound = "grass",	tool = EBlockTool.Hoe,	drop = "vestige:green_apple",	dropMin = 2,	dropMax = 5,	transparent = true,	}	)
 	)
 	local enchanted_frame = registerBlock
 	(
@@ -249,11 +249,11 @@ function main()
 	local nethervice_boots = registerItem("nethervice_boots", "Nethervice Boots", "res/armor/nethervice_armor4.png", ItemDefinition.new({ base = EBaseItem.Boots, armorSet = "tier_armor_nethervice", customArmorMaterial = tier_armor_nethervice, maxStackSize = 1, fireImmune = true, blastImmune = true }))
 	local tier_topaz = registerItemTier
 	(
-		"tier_topaz",	{	level = 4,	damage = 2,	uses = 1210,	speed = 7,	ench = 16,	}
+		"tier_topaz",	{	level = 3,	damage = 2,	uses = 1210,	speed = 7,	ench = 15,	}
 	)
 	local tier_armor_topaz = registerArmorMaterial
 	(
-		"tier_armor_topaz",	{	durabilityMultiplier = 27, head = 3, torso = 7, legs = 5, feet = 2, ench = 16,	}
+		"tier_armor_topaz",	{	durabilityMultiplier = 27, head = 3, torso = 7, legs = 5, feet = 2, ench = 15,	}
 	)
 	local topaz_sword = registerItem("topaz_sword", "Topaz Sword", "res/tools/topaz_tools1.png", ItemDefinition.new({ base = EBaseItem.Weapon, customTier = tier_topaz, material = EItemMaterial.Iron, maxStackSize = 1 }))
 	local topaz_shovel = registerItem("topaz_shovel", "Topaz Shovel", "res/tools/topaz_tools2.png", ItemDefinition.new({ base = EBaseItem.Shovel, customTier = tier_topaz, material = EItemMaterial.Iron, maxStackSize = 1 }))
@@ -266,11 +266,11 @@ function main()
 	local topaz_boots = registerItem("topaz_boots", "Topaz Boots", "res/armor/topaz_armor4.png", ItemDefinition.new({ base = EBaseItem.Boots, armorSet = "tier_armor_topaz", customArmorMaterial = tier_armor_topaz, maxStackSize = 1 }))
 	local tier_uranium = registerItemTier
 	(
-		"tier_uranium",	{	level = 8,	damage = 7,	uses = 5375,	speed = 11,	ench = 22,	}
+		"tier_uranium",	{	level = 7,	damage = 7,	uses = 3184,	speed = 13,	ench = 25,	}
 	)
 	local tier_armor_uranium = registerArmorMaterial
 	(
-		"tier_armor_uranium",	{	durabilityMultiplier = 84, head = 6, torso = 8, legs = 6, feet = 6, ench = 25,	}
+		"tier_armor_uranium",	{	durabilityMultiplier = 42, head = 6, torso = 8, legs = 6, feet = 6, ench = 28,	}
 	)
 	local uranium_sword = registerItem("uranium_sword", "Uranium Sword", "res/tools/uranium_tools1.png", ItemDefinition.new({ base = EBaseItem.Weapon, customTier = tier_uranium, material = EItemMaterial.Iron, maxStackSize = 1 }))
 	local uranium_shovel = registerItem("uranium_shovel", "Uranium Shovel", "res/tools/uranium_tools2.png", ItemDefinition.new({ base = EBaseItem.Shovel, customTier = tier_uranium, material = EItemMaterial.Iron, maxStackSize = 1 }))
@@ -325,13 +325,12 @@ function main()
 	(
 		"recipe_enderpearl",
 		{
-			"eme",
-			"msm",
-			"eme"
+			"em",
+			"ms"
 		},
 		{s = "vestige:synth_pearl", m = "minecraft:magma_cream", e = "minecraft:spider_eye"},
 		"minecraft:ender_pearl",
-		{count = 1, group = ERecipeGroup.Transport}
+		{count = 2, group = ERecipeGroup.Transport}
 	)
 	registerShapedRecipe
 	(
@@ -440,7 +439,7 @@ function main()
 		},
 		{r = "minecraft:rotten_flesh", g = "minecraft:gunpowder", b = "minecraft:bone"},
 		"vestige:synth_pearl",
-		{count = 1, group = ERecipeGroup.Food}
+		{count = 2, group = ERecipeGroup.Food}
 	)
 	registerShapelessRecipe
 	(
@@ -867,7 +866,7 @@ function main()
 			"t",
 			"s"
 		},
-		{t = "vestige:uranium", s = "minecraft:stick"},
+		{t = "vestige:uranium", s = "minecraft:obsidian"},
 		"vestige:uranium_sword",
 		{count = 1, group = ERecipeGroup.Tool}
 	)
@@ -879,7 +878,7 @@ function main()
 			"s",
 			"s"
 		},
-		{t = "vestige:uranium", s = "minecraft:stick"},
+		{t = "vestige:uranium", s = "minecraft:obsidian"},
 		"vestige:uranium_shovel",
 		{count = 1, group = ERecipeGroup.Tool}
 	)
@@ -891,7 +890,7 @@ function main()
 			" s ",
 			" s "
 		},
-		{t = "vestige:uranium", s = "minecraft:stick"},
+		{t = "vestige:uranium", s = "minecraft:obsidian"},
 		"vestige:uranium_pickaxe",
 		{count = 1, group = ERecipeGroup.Tool}
 	)
@@ -903,7 +902,7 @@ function main()
 			"st",
 			"s "
 		},
-		{t = "vestige:uranium", s = "minecraft:stick"},
+		{t = "vestige:uranium", s = "minecraft:obsidian"},
 		"vestige:uranium_axe",
 		{count = 1, group = ERecipeGroup.Tool}
 	)
@@ -915,7 +914,7 @@ function main()
 			"s ",
 			"s "
 		},
-		{t = "vestige:uranium", s = "minecraft:stick"},
+		{t = "vestige:uranium", s = "minecraft:obsidian"},
 		"vestige:uranium_hoe",
 		{count = 1, group = ERecipeGroup.Tool}
 	)
@@ -923,10 +922,10 @@ function main()
 	(
 		"recipe_uranium_helmet",
 		{
-			"ttt",
+			"ooo",
 			"t t"
 		},
-		{t = "vestige:uranium"},
+		{t = "vestige:uranium", o = "minecraft:obsidian"},
 		"vestige:uranium_helmet",
 		{count = 1, group = ERecipeGroup.Armour}
 	)
@@ -935,10 +934,10 @@ function main()
 		"recipe_uranium_chestplate",
 		{
 			"t t",
-			"ttt",
-			"ttt"
+			"ooo",
+			"tot"
 		},
-		{t = "vestige:uranium"},
+		{t = "vestige:uranium", o = "minecraft:obsidian"},
 		"vestige:uranium_chestplate",
 		{count = 1, group = ERecipeGroup.Armour}
 	)
@@ -947,10 +946,10 @@ function main()
 		"recipe_uranium_leggings",
 		{
 			"ttt",
-			"t t",
+			"o o",
 			"t t"
 		},
-		{t = "vestige:uranium"},
+		{t = "vestige:uranium", o = "minecraft:obsidian"},
 		"vestige:uranium_leggings",
 		{count = 1, group = ERecipeGroup.Armour}
 	)
@@ -958,10 +957,10 @@ function main()
 	(
 		"recipe_uranium_boots",
 		{
-			"t t",
+			"o o",
 			"t t",
 		},
-		{t = "vestige:uranium"},
+		{t = "vestige:uranium", o = "minecraft:obsidian"},
 		"vestige:uranium_boots",
 		{count = 1, group = ERecipeGroup.Armour}
 	)
@@ -1062,9 +1061,9 @@ function main()
 			rain = true,
 			temperature = .7,
 			downfall = .93,
-			size = 480,
+			size = 384,
 			scale = 1.2,
-			frequency = 7,
+			frequency = 9,
 			depth = 0.33,
 			grassCount = 2,
 			flowerCount = 1,
@@ -1088,9 +1087,9 @@ function main()
 			rain = true,
 			temperature = -.67,
 			downfall = .22,
-			size = 480,
+			size = 384,
 			scale = .2,
-			frequency = 7,
+			frequency = 9,
 			depth = 0.33,
 			grassCount = 1,
 			flowerCount = 0,
@@ -1113,9 +1112,9 @@ function main()
 			rain = true,
 			temperature = .82,
 			downfall = .05,
-			size = 480,
+			size = 384,
 			scale = .7,
-			frequency = 7,
+			frequency = 9,
 			depth = 0.33,
 			grassCount = 2,
 			flowerCount = 0,
@@ -1136,11 +1135,11 @@ function main()
 			skyColor = 0x9CC3FF,
 			snow = false,
 			rain = true,
-			temperature = .65,
+			temperature = 4.65,
 			downfall = .6,
-			size = 480,
+			size = 384,
 			scale = .1,
-			frequency = 7,
+			frequency = 9,
 			depth = 0.5,
 			grassCount = 4,
 			flowerCount = 3,
@@ -1169,9 +1168,9 @@ function main()
 			rain = true,
 			temperature = .6,
 			downfall = 2,
-			size = 1,
+			size = 64,
 			scale = .225,
-			frequency = 7,
+			frequency = 9,
 			depth = 0.33,
 			grassCount = 1,
 			flowerCount = 0,
@@ -1261,4 +1260,84 @@ function main()
 	local portal_borderworld_outerend = registerPortal	(	"portal_borderworld_outerend",	{	block = "vestige:portal_borderworld_outerend",	frame = "vestige:enchanted_frame",	from = "minecraft:outer_end",		to = "vestige:borderworld",	bidirectional = true,	cooldown = 88	}	)
 	local portal_borderworld_aether = registerPortal	(	"portal_borderworld_aether",	{	block = "vestige:portal_borderworld_aether",	frame = "vestige:enchanted_frame",	from = "minecraft:aether",		to = "vestige:borderworld",	bidirectional = true,	cooldown = 88	}	)
 	local portal_borderworld_nurealm = registerPortal	(	"portal_borderworld_nurealm",	{	block = "vestige:portal_borderworld_nurealm",	frame = "vestige:enchanted_frame",	from = "minecraft:nurealm",		to = "vestige:borderworld",	bidirectional = true,	cooldown = 88	}	)
+	local deepzone_biome = registerBiome
+	(
+		"deepzone_biome",
+		{
+			name = "Deep Zone",
+			isOverworldBiome = false,
+			grassColor = 0x606060,
+			foliageColor = 0x606060,
+			waterColor = 0x060606,
+			skyColor = 0x060606,
+			snow = false,
+			rain = true,
+			temperature = 2,
+			downfall = 10,
+			size = 64,
+			scale = 4,
+			frequency = 9,
+			depth = 0.75,
+			grassCount = 5,
+			flowerCount = 5,
+			reedsCount = 5,
+			mushroomCount = 5,
+			waterlilyCount = 5,
+			sandCount = 15,
+			clayCount = 4,
+			gravelCount = 5,
+			surface = "minecraft:white_stone",
+			filler = "minecraft:white_stone",
+			tallGrass = "vestige:orchid",
+			mobSpawns = 
+			{
+				{	mob = "creeper",	weight = 10, min = 1, max = 2,	},
+				{	mob = "enderman",	weight = 10, min = 1, max = 2,	},
+				{	mob = "ghast",	weight = 10, min = 1, max = 2,	},
+				{	mob = "blaze",	weight = 10, min = 1, max = 2,	},
+				{	mob = "witch",	weight = 10, min = 1, max = 2,	},
+			}
+		}
+	)
+	local deepzone = registerDimension
+	(
+		"deepzone",
+		{
+			slot = 14,
+			spawn = { 0, 110, 0 },
+			mayRespawn = true,
+			natural = false,
+			generator = "surface",
+			biome = "vestige:deepzone_biome",
+			xzSize = 16,
+			seaLevel = 5,
+			hasCeiling = true,
+			ultraWarm = true,
+			cloudHeight = 160,
+			isFoggy = true,
+			fogColor = 0x060606,
+			ambientLight = 0,
+			hasGround = false,
+			terrain =
+			{
+				baseDepth = 96,
+				soilDepth = 12,
+				surface = "minecraft:white_stone",
+				filler = "minecraft:white_stone",
+				stone = "minecraft:white_stone",
+				relief = 3,
+				baseHeight = 112,
+				heightVariation = 1,
+				ceilingMargin = 1,
+				lakes = false
+			}
+		}
+	)
+	local portal_deepzone = registerBlock
+	(
+		"portal_deepzone", "Deepzone Portal", "res/blocks/deepzone/portals/portal_deepzone.png",
+		BlockDefinition.new	(	{	hardness = -1,	resistance = 6000000,	lightEmission = 15, lightBlocking = 0,	sound = "glass",	tool = EBlockTool.Pickaxe,	transparent = true,	dropNothing = true,	}	)
+	)
+	--local portal_deepzone = registerPortal	(	"portal_deepzone",	{	block = "vestige:portal_deepzone",	frame = "minecraft:obsidian",	from = "vestige:borderworld",	to = "vestige:deepzone",	bidirectional = true,	cooldown = 88	}	)
+	local portal_deepzone = registerPortal	(	"portal_deepzone",	{	block = "vestige:portal_deepzone",	frame = "minecraft:dirt",	from = "minecraft:overworld",	to = "vestige:deepzone",	bidirectional = true,	cooldown = 88	}	)
 end

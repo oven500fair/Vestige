@@ -34,6 +34,41 @@ function main()
 		"redstone_smooth_stairs", "Smooth Redstone Stairs", "res/blocks/redstone_smooth2.png",	
 		BlockDefinition.new	(	{	hardness = 2.5,	resistance = 2.5,	shape = "stairs",	lightBlocking = 0,	sound = "stone",	tool = EBlockTool.Pickaxe, topTexture = "res/blocks/redstone_smooth1.png", bottomTexture = "res/blocks/redstone_smooth1.png"	}	)
 	)
+	local lapis_brick = registerBlock
+	(	
+		"lapis_brick", "Lapis Brick", "res/blocks/lapis_brick.png",	
+		BlockDefinition.new	(	{	hardness = 2.5,	resistance = 2.5,	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
+	)
+	local lapis_brick_slab = registerBlock
+	(	
+		"lapis_brick_slab", "Lapis Brick Slab", "res/blocks/lapis_brick.png",	
+		BlockDefinition.new	(	{	hardness = 2.5,	resistance = 2.5,	shape = "slab",	lightBlocking = 0,	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
+	)
+	local lapis_brick_stairs = registerBlock
+	(	
+		"lapis_brick_stairs", "Lapis Brick Stairs", "res/blocks/lapis_brick.png",	
+		BlockDefinition.new	(	{	hardness = 2.5,	resistance = 2.5,	shape = "stairs",	lightBlocking = 0,	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
+	)
+	local lapis_smooth = registerBlock
+	(	
+		"lapis_smooth", "Smooth Lapis", "res/blocks/lapis_smooth1.png",	
+		BlockDefinition.new	(	{	hardness = 2.5,	resistance = 2.5,	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
+	)
+	local lapis_smooth_fence = registerBlock
+	(	
+		"lapis_smooth_fence", "Smooth Lapis Fence", "res/blocks/lapis_smooth2.png",	
+		BlockDefinition.new	(	{	hardness = 2.5,	resistance = 2.5,	shape = "fence",	lightBlocking = 0,	sound = "stone",	tool = EBlockTool.Pickaxe,	 topTexture = "res/blocks/lapis_smooth1.png", bottomTexture = "res/blocks/lapis_smooth1.png"		}	)
+	)
+	local lapis_smooth_slab = registerBlock
+	(	
+		"lapis_smooth_slab", "Smooth Lapis Slab", "res/blocks/lapis_smooth2.png",	
+		BlockDefinition.new	(	{	hardness = 2.5,	resistance = 2.5,	shape = "slab",	lightBlocking = 0,	sound = "stone",	tool = EBlockTool.Pickaxe, topTexture = "res/blocks/lapis_smooth1.png", bottomTexture = "res/blocks/lapis_smooth1.png"	}	)
+	)
+	local lapis_smooth_stairs = registerBlock
+	(	
+		"lapis_smooth_stairs", "Smooth Lapis Stairs", "res/blocks/lapis_smooth2.png",	
+		BlockDefinition.new	(	{	hardness = 2.5,	resistance = 2.5,	shape = "stairs",	lightBlocking = 0,	sound = "stone",	tool = EBlockTool.Pickaxe, topTexture = "res/blocks/lapis_smooth1.png", bottomTexture = "res/blocks/lapis_smooth1.png"	}	)
+	)
 	local blazing_brick = registerBlock
 	(
 		"blazing_brick", "Blazing Bricks", "res/blocks/blazing_brick.png",
@@ -112,7 +147,7 @@ function main()
 	local snow_lamp = registerBlock
 	(	
 		"snow_lamp", "Snow Lamp", "res/blocks/snow_lamp.png",
-		BlockDefinition.new	(	{	hardness = .5,	resistance = 1,	sound = "snow",	tool = EBlockTool.Shovel,	lightEmission = 15, lightBlocking = 0,	}	)
+		BlockDefinition.new	(	{	hardness = .5,	resistance = 1,	sound = "snow",	tool = EBlockTool.Shovel,	lightEmission = 12, lightBlocking = 0,	}	)
 	)
 	local snow_brick = registerBlock
 	(	
@@ -159,8 +194,6 @@ function main()
 		"smooth_ice_trim", "Smooth Ice Trim", "res/blocks/smooth_ice3.png",
 		BlockDefinition.new	(	{	hardness = .5,	resistance = 1,	sound = "glass",	tool = EBlockTool.Shovel,	topTexture = "res/blocks/smooth_ice4.png", bottomTexture = "res/blocks/smooth_ice4.png"	}	)
 	)
-	
-	
 	
 	registerShapedRecipe
 	(
@@ -325,6 +358,83 @@ function main()
 		},
 		{r = "bblocks:redstone_smooth"},
 		"bblocks:redstone_smooth_stairs",
+		{count = 6, group = ERecipeGroup.Structure}
+	)
+	registerShapedRecipe
+	(
+		"recipe_lapis_brick",
+		{
+			"rr",
+			"rr"
+		},
+		{r = "minecraft:lapis_lazuli"},
+		"bblocks:lapis_brick",
+		{count = 4, group = ERecipeGroup.Structure}
+	)
+	registerShapedRecipe
+	(
+		"recipe_lapis_brick_slab",
+		{
+			"rrr",
+		},
+		{r = "bblocks:lapis_brick"},
+		"bblocks:lapis_brick_slab",
+		{count = 6, group = ERecipeGroup.Structure}
+	)
+	registerShapedRecipe
+	(
+		"recipe_lapis_brick_stairs",
+		{
+			"r  ",
+			"rr ",
+			"rrr"
+		},
+		{r = "bblocks:lapis_brick"},
+		"bblocks:lapis_brick_stairs",
+		{count = 6, group = ERecipeGroup.Structure}
+	)
+	registerShapedRecipe
+	(
+		"recipe_lapis_smooth",
+		{
+			"r",
+			"r"
+		},
+		{r = "bblocks:lapis_brick_slab"},
+		"bblocks:lapis_smooth",
+		{count = 1, group = ERecipeGroup.Structure}
+	)
+	registerShapedRecipe
+	(
+		"recipe_lapis_smooth_fence",
+		{
+			"rsr",
+			"rsr"
+		},
+		{r = "bblocks:lapis_smooth", s = "minecraft:stick"},
+		"bblocks:lapis_smooth_fence",
+		{count = 6, group = ERecipeGroup.Structure}
+	)
+	registerShapedRecipe
+	(
+		"recipe_lapis_smooth_slab",
+		{
+			"rrr",
+		},
+		{r = "bblocks:lapis_smooth"},
+		"bblocks:lapis_smooth_slab",
+		{count = 6, group = ERecipeGroup.Structure}
+	)
+	registerShapedRecipe
+	(
+		"recipe_lapis_smooth_stairs",
+		{
+			"r  ",
+			"rr ",
+			"rrr"
+		},
+		{r = "bblocks:lapis_smooth"},
+		"bblocks:lapis_smooth_stairs",
 		{count = 6, group = ERecipeGroup.Structure}
 	)
 	registerShapedRecipe
