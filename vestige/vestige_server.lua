@@ -1,16 +1,27 @@
 function main()
-	local ft_spikebulb_plant = registerFeature
+	local ft_pyramid = registerFeature
 	(
-		"ft_spikebulb_plant",
+		"ft_pyramid",
 		{
 			biomes = {	"vestige:borderworld_biome"	},
 			dimensions  = {	"vestige:borderworld"	},
-			count = 3,
-			chance = 1,
-			placement = {	mode = "surface",	ground = {	"vestige:sleeping_sand",	"vestige:bordercrust"	}	},
+			count = 1,
+			chance = .045,
+			placement = {	mode = "surface",	ground = {	"vestige:sleeping_sand"	}	},
 			place = function(world)
-				local spikebulb = world:block("vestige:spikebulb")
-				world:set(0, 0, 0, spikebulb)
+				local sandstone = world:block("vestige:sleeping_sandstone")
+				local Height = world:randomInt(7, 10)
+				
+				for worldY = -3, Height do
+					local radius = Height - worldY
+					for worldX = -radius, radius do
+						for worldZ = -radius, radius do
+							if radius == worldZ or -radius == worldZ or radius == worldX or -radius == worldX then
+								world:set(worldX, worldY, worldZ, sandstone)
+							end
+						end
+					end
+				end
 			end
 		}
 	)
@@ -20,8 +31,8 @@ function main()
 		{
 			biomes = {	"vestige:borderworld_biome"	},
 			dimensions  = {	"vestige:borderworld"	},
-			count = 1,
-			chance = .16,
+			count = 2,
+			chance = .08,
 			placement = {	mode = "surface",	ground = {	"vestige:sleeping_sand"	}	},
 			place = function(world)
 				local solidshard = world:block("vestige:solidshard")
@@ -33,32 +44,6 @@ function main()
 								if world:randomInt(0, 2) == 2 then
 								world:set(worldX, worldY - 3, worldZ, solidshard)
 								end
-							end
-						end
-					end
-				end
-			end
-		}
-	)
-	local ft_pyramid = registerFeature
-	(
-		"ft_pyramid",
-		{
-			biomes = {	"vestige:borderworld_biome"	},
-			dimensions  = {	"vestige:borderworld"	},
-			count = 1,
-			chance = .05,
-			placement = {	mode = "surface",	ground = {	"vestige:sleeping_sand"	}	},
-			place = function(world)
-				local sandstone = world:block("vestige:sleeping_sandstone")
-				local Height = world:randomInt(7, 10)
-				
-				for worldY = -3, Height do
-					radius = Height - worldY
-					for worldX = -radius, radius do
-						for worldZ = -radius, radius do
-							if radius == worldZ or -radius == worldZ or radius == worldX or -radius == worldX then
-								world:set(worldX, worldY, worldZ, sandstone)
 							end
 						end
 					end
@@ -81,12 +66,9 @@ function main()
 				local Height = world:randomInt(9, 14)
 				local LeafHeight = world:randomInt(1, 4)
 				local Thick = world:randomInt(0, 1)
-				
-				
-				
 				--Generate Leaves
 				for worldY = LeafHeight, Height + 4 do
-					radius = math.floor((Height - worldY) * .5) 
+					local radius = math.floor((Height - worldY) * .5) 
 					for worldX = -radius, radius + Thick do
 						for worldZ = -radius, radius + Thick do
 							world:set(worldX, worldY, worldZ, winter_leaves)
@@ -104,6 +86,21 @@ function main()
 			end
 		}
 	)
+	local ft_spikebulb_plant = registerFeature
+	(
+		"ft_spikebulb_plant",
+		{
+			biomes = {	"vestige:borderworld_biome"	},
+			dimensions  = {	"vestige:borderworld"	},
+			count = 3,
+			chance = 1,
+			placement = {	mode = "surface",	ground = {	"vestige:sleeping_sand",	"vestige:bordercrust"	}	},
+			place = function(world)
+				local spikebulb = world:block("vestige:spikebulb")
+				world:set(0, 0, 0, spikebulb)
+			end
+		}
+	)
 	local ft_limeforest_melon = registerFeature
 	(
 		"ft_limeforest_melon",
@@ -116,6 +113,21 @@ function main()
 			place = function(world)
 				local melon = world:block("minecraft:melon_block")
 				world:set(0, 0, 0, melon)
+			end
+		}
+	)
+	local ft_goldenfields_wheat = registerFeature
+	(
+		"ft_goldenfields_wheat",
+		{
+			biomes = {	"vestige:goldenfields"	},
+			dimensions  = {	"minecraft:overworld"	},
+			count = 12,
+			chance = 1,
+			placement = {	mode = "surface",	ground = {	"minecraft:grass_block"	}	},
+			place = function(world)
+				local zblock = world:block("vestige:grown_wheat")
+				world:set(0, 0, 0, zblock)
 			end
 		}
 	)
@@ -149,26 +161,18 @@ function main()
 		"ft_apple_leaves",
 		{
 			dimensions  = {	"minecraft:overworld"	},
-			count = 2,
-			chance = .5,
-			placement = {	mode = "surface",	ground = {	"minecraft:oak_leaves",	"vestige:winter_leaves"	}	},
-			place = function(world)
-				local apple_leaves = world:block("vestige:apple_leaves")
-				world:set(0, -1, 0, apple_leaves)
-			end
-		}
-	)
-	local ft_green_apple_leaves = registerFeature
-	(
-		"ft_green_apple_leaves",
-		{
-			dimensions  = {	"minecraft:overworld"	},
-			count = 5,
+			count = 8,
 			chance = 1,
 			placement = {	mode = "surface",	ground = {	"minecraft:oak_leaves",	"vestige:winter_leaves"	}	},
 			place = function(world)
+				local apple_leaves = world:block("vestige:apple_leaves")
 				local green_apple_leaves = world:block("vestige:green_apple_leaves")
-				world:set(0, -1, 0, green_apple_leaves)
+				local random = world:randomInt(0, 4)
+				if random == 0 then
+					world:set(0, -1, 0, apple_leaves)
+				else
+					world:set(0, -1, 0, green_apple_leaves)
+				end
 			end
 		}
 	)
@@ -213,19 +217,6 @@ function main()
 	)
 	registerOreFeature
 	(
-		"ft_blaze_bricks_generation",
-		"vestige:blazing_brick",
-		{
-			target = "minecraft:nether_brick",
-			size = 46,
-			yMin = 48,
-			yMax = 112,
-			count = 8,
-			dimension = -1,
-		}
-	)
-	registerOreFeature
-	(
 		"ft_netherrack_iron_generation",
 		"vestige:netherrack_iron",
 		{
@@ -260,7 +251,7 @@ function main()
 			yMin = 20,
 			yMax = 80,
 			count = 40,
-			dimension = 5,
+			dimension = 13,
 		}
 	)
 	registerOreFeature
@@ -273,7 +264,7 @@ function main()
 			yMin = 80,
 			yMax = 90,
 			count = 20,
-			dimension = 5,
+			dimension = 13,
 		}
 	)
 	registerOreFeature
@@ -286,7 +277,7 @@ function main()
 			yMin = 5,
 			yMax = 85,
 			count = 12,
-			dimension = 5,
+			dimension = 13,
 		}
 	)
 	registerOreFeature
@@ -299,7 +290,7 @@ function main()
 			yMin = 60,
 			yMax = 85,
 			count = 12,
-			dimension = 5,
+			dimension = 13,
 		}
 	)
 	registerOreFeature
@@ -312,7 +303,7 @@ function main()
 			yMin = 5,
 			yMax = 85,
 			count = 16,
-			dimension = 5,
+			dimension = 13,
 		}
 	)
 	registerOreFeature
@@ -325,7 +316,7 @@ function main()
 			yMin = 5,
 			yMax = 85,
 			count = 28,
-			dimension = 5,
+			dimension = 13,
 		}
 	)
 	registerOreFeature
@@ -338,7 +329,7 @@ function main()
 			yMin = 5,
 			yMax = 85,
 			count = 25,
-			dimension = 5,
+			dimension = 13,
 		}
 	)
 	registerOreFeature
@@ -351,7 +342,7 @@ function main()
 			yMin = 5,
 			yMax = 70,
 			count = 12,
-			dimension = 5,
+			dimension = 13,
 		}
 	)
 	registerOreFeature
@@ -364,7 +355,7 @@ function main()
 			yMin = 5,
 			yMax = 70,
 			count = 12,
-			dimension = 5,
+			dimension = 13,
 		}
 	)
 	registerOreFeature
@@ -377,7 +368,7 @@ function main()
 			yMin = 5,
 			yMax = 35,
 			count = 15,
-			dimension = 5,
+			dimension = 13,
 		}
 	)
 	registerOreFeature
@@ -390,7 +381,7 @@ function main()
 			yMin = 5,
 			yMax = 60,
 			count = 50,
-			dimension = 5,
+			dimension = 13,
 		}
 	)
 	registerOreFeature
@@ -403,7 +394,7 @@ function main()
 			yMin = 5,
 			yMax = 60,
 			count = 20,
-			dimension = 5,
+			dimension = 13,
 		}
 	)
 	registerOreFeature
@@ -416,7 +407,7 @@ function main()
 			yMin = 0,
 			yMax = 2,
 			count = 45,
-			dimension = 5,
+			dimension = 13,
 		}
 	)
 	
@@ -464,6 +455,30 @@ function main()
 			biome = "vestige:winterland",
 			count = .3,
 			height = 4,
+			trunk = "minecraft:oak_log",
+			leaves = "minecraft:oak_leaves",
+		}
+	)
+	registerTreeFeature
+	(
+		"ft_goldenfields_tree",
+		"hugeJungle",
+		{
+			biome = "vestige:goldenfields",
+			count = .15,
+			height = 16,
+			trunk = "minecraft:oak_log",
+			leaves = "minecraft:oak_leaves",
+		}
+	)
+	registerTreeFeature
+	(
+		"ft_goldenfields_swamptree",
+		"swamp",
+		{
+			biome = "vestige:goldenfields",
+			count = .15,
+			height = 7,
 			trunk = "minecraft:oak_log",
 			leaves = "minecraft:oak_leaves",
 		}

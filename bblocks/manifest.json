@@ -1,0 +1,8 @@
+{
+	"name":	"BBlocks",
+	"version":	"1.0",
+	"modId":	"bblocks",
+	"clientMain":	"bblocks_client.lua",
+	"serverMain":	"bblocks_server.lua",
+	"startupMain":	"bblocks_startup.lua"
+}
