@@ -6,7 +6,7 @@ function main()
 			biomes = {	"vestige:borderworld_biome"	},
 			dimensions  = {	"vestige:borderworld"	},
 			count = 8,
-			chance = 1,
+			chance = .5,
 			placement = {	mode = "surface",	ground = {	"vestige:sleeping_sand"	}	},
 			place = function(world)
 				local sandstone = world:block("vestige:sleeping_sandstone")
@@ -128,11 +128,11 @@ function main()
 			end
 		}
 	)
-	local ft_rainforesttree = registerFeature
+	local ft_mushroomtrail_tree = registerFeature
 	(
-		"ft_rainforesttree",
+		"ft_mushroomtrail_tree",
 		{
-			biomes = {	"vestige:rainforest"	},
+			biomes = {	"vestige:mushroomtrail"	},
 			dimensions  = {	"minecraft:overworld"	},
 			count = 4,
 			chance = 1,
@@ -204,17 +204,32 @@ function main()
 			end
 		}
 	)
-	local ft_goldenfields_wheat = registerFeature
+	local ft_goldengroves_wheat = registerFeature
 	(
-		"ft_goldenfields_wheat",
+		"ft_goldengroves_wheat",
 		{
-			biomes = {	"vestige:goldenfields"	},
+			biomes = {	"vestige:goldengroves"	},
 			dimensions  = {	"minecraft:overworld"	},
 			count = 12,
 			chance = 1,
 			placement = {	mode = "surface",	ground = {	"minecraft:grass_block"	}	},
 			place = function(world)
 				local grown_wheat = world:block("vestige:grown_wheat")
+				world:set(0, 0, 0, grown_wheat)
+			end
+		}
+	)
+	local ft_blue_mushroom = registerFeature
+	(
+		"ft_blue_mushroom",
+		{
+			biomes = {	"vestige:mushroomtrail"	},
+			dimensions  = {	"minecraft:overworld"	},
+			count = 24,
+			chance = 1,
+			placement = {	mode = "surface",	ground = {	"minecraft:grass_block",	"minecraft:stone"	}	},
+			place = function(world)
+				local grown_wheat = world:block("vestige:blue_mushroom")
 				world:set(0, 0, 0, grown_wheat)
 			end
 		}
@@ -249,7 +264,7 @@ function main()
 		"ft_apple_leaves",
 		{
 			dimensions  = {	"minecraft:overworld"	},
-			count = 8,
+			count = 10,
 			chance = 1,
 			placement = {	mode = "surface",	ground = {	"minecraft:oak_leaves",	"vestige:winter_leaves"	}	},
 			place = function(world)
@@ -270,10 +285,10 @@ function main()
 		"vestige:topaz_formation",
 		{
 			target = "minecraft:stone",
-			size = 8,
+			size = 9,
 			yMin = 2,
 			yMax = 40,
-			count = 13,
+			count = 14,
 			dimension = 0,
 		}
 	)
@@ -300,19 +315,6 @@ function main()
 			yMin = 30,
 			yMax = 100,
 			count = 20,
-			dimension = -1,
-		}
-	)
-	registerOreFeature
-	(
-		"ft_netherrack_iron_generation",
-		"vestige:netherrack_iron",
-		{
-			target = "minecraft:netherrack",
-			size = 12,
-			yMin = 2,
-			yMax = 120,
-			count = 29,
 			dimension = -1,
 		}
 	)
@@ -416,7 +418,7 @@ function main()
 			size = 13,
 			yMin = 5,
 			yMax = 85,
-			count = 25,
+			count = 28,
 			dimension = 13,
 		}
 	)
@@ -426,10 +428,10 @@ function main()
 		"vestige:borderstone_lapis",
 		{
 			target = "vestige:borderstone",
-			size = 10,
+			size = 9,
 			yMin = 5,
-			yMax = 70,
-			count = 12,
+			yMax = 65,
+			count = 13,
 			dimension = 13,
 		}
 	)
@@ -439,23 +441,36 @@ function main()
 		"vestige:borderstone_redstone",
 		{
 			target = "vestige:borderstone",
-			size = 13,
+			size = 9,
 			yMin = 5,
-			yMax = 70,
-			count = 12,
+			yMax = 60,
+			count = 13,
 			dimension = 13,
 		}
 	)
 	registerOreFeature
 	(
-		"ft_borderstone_diamond_generation",
-		"vestige:borderstone_diamond",
+		"ft_borderstone_topaz_generation",
+		"vestige:topaz_formation",
 		{
 			target = "vestige:borderstone",
-			size = 6,
+			size = 12,
 			yMin = 5,
-			yMax = 35,
-			count = 15,
+			yMax = 55,
+			count = 20,
+			dimension = 13,
+		}
+	)
+	registerOreFeature
+	(
+		"ft_borderstone_quartz_generation",
+		"vestige:borderstone_quartz",
+		{
+			target = "vestige:borderstone",
+			size = 10,
+			yMin = 5,
+			yMax = 50,
+			count = 17,
 			dimension = 13,
 		}
 	)
@@ -467,21 +482,34 @@ function main()
 			target = "vestige:borderstone",
 			size = 3,
 			yMin = 5,
-			yMax = 60,
+			yMax = 45,
 			count = 50,
 			dimension = 13,
 		}
 	)
 	registerOreFeature
 	(
-		"ft_borderstone_topaz_generation",
-		"vestige:topaz_formation",
+		"ft_borderstone_diamond_generation",
+		"vestige:borderstone_diamond",
 		{
 			target = "vestige:borderstone",
-			size = 13,
+			size = 6,
 			yMin = 5,
-			yMax = 60,
-			count = 20,
+			yMax = 40,
+			count = 14,
+			dimension = 13,
+		}
+	)
+	registerOreFeature
+	(
+		"ft_borderstone_uranium_generation",
+		"vestige:borderstone_uranium",
+		{
+			target = "vestige:borderstone",
+			size = 10,
+			yMin = 5,
+			yMax = 35,
+			count = 11,
 			dimension = 13,
 		}
 	)
@@ -524,10 +552,10 @@ function main()
 	)
 	registerTreeFeature
 	(
-		"ft_goldenfields_tree",
+		"ft_goldengroves_tree",
 		"hugeJungle",
 		{
-			biome = "vestige:goldenfields",
+			biome = "vestige:goldengroves",
 			count = .01,
 			height = 16,
 			trunk = "minecraft:oak_log",
@@ -536,10 +564,10 @@ function main()
 	)
 	registerTreeFeature
 	(
-		"ft_goldenfields_swamptree",
+		"ft_goldengroves_swamptree",
 		"swamp",
 		{
-			biome = "vestige:goldenfields",
+			biome = "vestige:goldengroves",
 			count = .15,
 			height = 7,
 			trunk = "minecraft:oak_log",
@@ -551,8 +579,8 @@ function main()
 	(
 		"ItemCompleteUseEvent", function(event)
 			if event.itemId ~= "vestige:synth_pearl" then return end
-			event.player:addEffect(Effect.Strength, 700, 2)
-			event.player:addEffect(Effect.Hunger, 700, 2)
+			event.player:addEffect(Effect.Strength, 400, 2)
+			event.player:addEffect(Effect.Hunger, 400, 2)
 		end
 	)
 	registerEvent
