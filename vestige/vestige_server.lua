@@ -64,9 +64,9 @@ function main()
 		{
 			biomes = {	"vestige:deepzone_biome"	},
 			dimensions  = {	"vestige:deepzone"	},
-			count = 3,
-			chance = .5,
-			placement = {	mode = "surface",	ground = {	"minecraft:white_stone"	}	},
+			count = 2,
+			chance = .25,
+			placement = {	mode = "surface",	ground = {	"vestige:deepsoil"	}	},
 			place = function(world)
 				local solidshard = world:block("vestige:solidshard")
 				local glowstone = world:block("minecraft:glowstone")
@@ -470,20 +470,8 @@ function main()
 		"oak",
 		{
 			biome = "vestige:limeforest",
-			count = 2,
+			count = 3,
 			height = 5,
-			trunk = "minecraft:oak_log",
-			leaves = "minecraft:oak_leaves",
-		}
-	)
-	registerTreeFeature
-	(
-		"ft_winterland_tree",
-		"oak",
-		{
-			biome = "vestige:winterland",
-			count = .3,
-			height = 4,
 			trunk = "minecraft:oak_log",
 			leaves = "minecraft:oak_leaves",
 		}
@@ -494,7 +482,7 @@ function main()
 		"hugeJungle",
 		{
 			biome = "vestige:goldenfields",
-			count = .15,
+			count = .01,
 			height = 16,
 			trunk = "minecraft:oak_log",
 			leaves = "minecraft:oak_leaves",
@@ -518,6 +506,7 @@ function main()
 		"ItemCompleteUseEvent", function(event)
 			if event.itemId ~= "vestige:synth_pearl" then return end
 			event.player:addEffect(Effect.Strength, 700, 2)
+			event.player:addEffect(Effect.Hunger, 700, 2)
 		end
 	)
 	registerEvent

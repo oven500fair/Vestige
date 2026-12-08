@@ -64,6 +64,11 @@ function main()
 		"winter_leaves", "Winter Leaves", "res/blocks/winter_leaves.png",
 		BlockDefinition.new	(	{	hardness = .15,	resistance = 0,	sound = "grass",	tool = EBlockTool.Hoe,	transparent = true,	drop = "vestige:winter_sapling",	dropChance = .33	}	)
 	)
+	local deepsoil = registerBlock
+	(
+		"deepsoil", "Deepsoil", "res/blocks/deepsoil.png",
+		BlockDefinition.new	(	{	hardness = .5,	resistance = 0,	sound = "grass",	tool = EBlockTool.Hoe	}	)
+	)
 	local apple_leaves = registerBlock
 	(
 		"apple_leaves", "Apple Leaves", "res/blocks/plants/apple_leaves.png",
@@ -117,7 +122,7 @@ function main()
 	local solidshard = registerBlock
 	(
 		"solidshard", "Solidshard", "res/blocks/borderworld/solidshard.png",
-		BlockDefinition.new	(	{	hardness = .6,	resistance = 25,	lightEmission = 15, lightBlocking = 0,	sound = "glass",	tool = EBlockTool.Pickaxe,	transparent = true,	dropNothing = true,	}	)
+		BlockDefinition.new	(	{	hardness = .6,	resistance = 25,	lightEmission = 15, lightBlocking = 0,	sound = "glass",	tool = EBlockTool.Pickaxe,	dropNothing = true,	}	)
 	)
 	local borderstone = registerBlock
 	(
@@ -1275,7 +1280,7 @@ function main()
 			temperature = 2,
 			downfall = 10,
 			size = 64,
-			scale = 4,
+			scale = .1,
 			frequency = 9,
 			depth = 0.75,
 			grassCount = 5,
@@ -1293,9 +1298,12 @@ function main()
 			{
 				{	mob = "creeper",	weight = 10, min = 1, max = 2,	},
 				{	mob = "enderman",	weight = 10, min = 1, max = 2,	},
-				{	mob = "ghast",	weight = 10, min = 1, max = 2,	},
-				{	mob = "blaze",	weight = 10, min = 1, max = 2,	},
-				{	mob = "witch",	weight = 10, min = 1, max = 2,	},
+				{	mob = "ghast",	weight = 15, min = 1, max = 3,	},
+				{	mob = "blaze",	weight = 4, min = 1, max = 2,	},
+				{	mob = "witch",	weight = 4, min = 1, max = 2,	},
+				{	mob = "nuskull",	weight = 10, min = 1, max = 2,	},
+				{	mob = "nuclear_nuskull",	weight = 10, min = 1, max = 2,	},
+				{	mob = "fireminion",	weight = 4, min = 1, max = 2,	},
 			}
 		}
 	)
@@ -1304,28 +1312,28 @@ function main()
 		"deepzone",
 		{
 			slot = 14,
-			spawn = { 0, 110, 0 },
+			spawn = { 0, 85, 0 },
 			mayRespawn = true,
 			natural = false,
 			generator = "surface",
 			biome = "vestige:deepzone_biome",
-			xzSize = 16,
+			xzSize = 12,
 			seaLevel = 5,
 			hasCeiling = true,
-			ultraWarm = true,
+			ultraWarm = false,
 			cloudHeight = 160,
 			isFoggy = true,
-			fogColor = 0x060606,
+			fogColor = 0x0F0F0F,
 			ambientLight = 0,
 			hasGround = false,
 			terrain =
 			{
-				baseDepth = 96,
+				baseDepth = 2,
 				soilDepth = 12,
-				surface = "minecraft:white_stone",
-				filler = "minecraft:white_stone",
-				stone = "minecraft:white_stone",
-				relief = 3,
+				surface = "vestige:deepsoil",
+				filler = "vestige:deepsoil",
+				stone = "vestige:deepsoil",
+				relief = -20,
 				baseHeight = 112,
 				heightVariation = 1,
 				ceilingMargin = 1,

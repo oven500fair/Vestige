@@ -194,6 +194,31 @@ function main()
 		"smooth_ice_trim", "Smooth Ice Trim", "res/blocks/smooth_ice3.png",
 		BlockDefinition.new	(	{	hardness = .5,	resistance = 1,	sound = "glass",	tool = EBlockTool.Shovel,	topTexture = "res/blocks/smooth_ice4.png", bottomTexture = "res/blocks/smooth_ice4.png"	}	)
 	)
+	local black_quartz_block = registerBlock
+	(	
+		"black_quartz_block", "Black Quartz Block", "res/blocks/black_quartz_block.png",	
+		BlockDefinition.new	(	{	hardness = 2.5,	resistance = 2.5,	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
+	)
+	local black_quartz_pillar = registerBlock
+	(	
+		"black_quartz_pillar", "Black Quartz Pillar", "res/blocks/black_quartz_brick2.png",	
+		BlockDefinition.new	(	{	hardness = 2.5,	resistance = 2.5,	sound = "stone",	tool = EBlockTool.Pickaxe,	topTexture = "res/blocks/black_quartz_brick3.png",	bottomTexture = "res/blocks/black_quartz_brick3.png"	}	)
+	)
+	local black_quartz_brick = registerBlock
+	(	
+		"black_quartz_brick", "Black Quartz Brick", "res/blocks/black_quartz_brick1.png",	
+		BlockDefinition.new	(	{	hardness = 2.5,	resistance = 2.5,	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
+	)
+	local black_quartz_brick_slab = registerBlock
+	(	
+		"black_quartz_brick_slab", "Black Quartz Brick Slab", "res/blocks/black_quartz_brick1.png",	
+		BlockDefinition.new	(	{	hardness = 2.5,	resistance = 2.5,	shape = "slab",	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
+	)
+	local black_quartz_brick_stairs = registerBlock
+	(	
+		"black_quartz_brick_stairs", "Black Quartz Brick Stairs", "res/blocks/black_quartz_brick1.png",	
+		BlockDefinition.new	(	{	hardness = 2.5,	resistance = 2.5,	shape = "stairs",	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
+	)
 	
 	registerShapedRecipe
 	(
