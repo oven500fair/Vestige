@@ -128,6 +128,52 @@ function main()
 			end
 		}
 	)
+	local ft_rainforesttree = registerFeature
+	(
+		"ft_rainforesttree",
+		{
+			biomes = {	"vestige:rainforest"	},
+			dimensions  = {	"minecraft:overworld"	},
+			count = 4,
+			chance = 1,
+			placement = {	mode = "surface",	ground = {	"minecraft:grass_block"	}	},
+			place = function(world)
+				local winter_leaves = world:block("minecraft:spruce_leaves")
+				local winter_log = world:block("minecraft:spruce_log")
+				local Height = world:randomInt(15, 17)
+				local LeafHeight = Height - 4
+				
+				--Generate Leaves
+				for worldY = LeafHeight, Height do
+					local radius = Height - worldY + 4
+					for worldX = -radius, radius do
+						for worldZ = -radius, radius do
+							world:set(worldX, worldY, worldZ, winter_leaves)
+						end
+					end
+				end
+				--Generate Trunk
+				for worldY = 0, Height - 1 do
+					world:set(0, worldY, 0, winter_log)
+					world:set(1, worldY, 0, winter_log)
+					world:set(-1, worldY, 0, winter_log)
+					world:set(0, worldY, 1, winter_log)
+					world:set(0, worldY, -1, winter_log)
+				end
+				--Generate Branches
+				for worldY = LeafHeight + 1, Height - 1, 2 do
+					local radius = Height - worldY + 3
+					for worldX = -radius, radius do
+						for worldZ = -radius, radius do
+							if worldX == worldZ or worldX == -worldZ or worldX == 0 or worldZ == 0 then
+								world:set(worldX, worldY, worldZ, winter_log)
+							end
+						end
+					end
+				end
+			end
+		}
+	)
 	local ft_spikebulb_plant = registerFeature
 	(
 		"ft_spikebulb_plant",

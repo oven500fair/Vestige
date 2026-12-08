@@ -196,13 +196,28 @@ function main()
 	)
 	local black_quartz_block = registerBlock
 	(	
-		"black_quartz_block", "Black Quartz Block", "res/blocks/black_quartz_block.png",	
+		"black_quartz_block", "Black Quartz Block", "res/blocks/black_quartz_block1.png",	
 		BlockDefinition.new	(	{	hardness = 2.5,	resistance = 2.5,	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
+	)
+	local black_quartz_slab = registerBlock
+	(	
+		"black_quartz_slab", "Black Quartz Slab", "res/blocks/black_quartz_block2.png",	
+		BlockDefinition.new	(	{	hardness = 2.5,	resistance = 2.5,	shape = "slab",	lightBlocking = 0,	sound = "stone",	tool = EBlockTool.Pickaxe,	topTexture = "res/blocks/black_quartz_block1.png",	bottomTexture = "res/blocks/black_quartz_block1.png"	}	)
+	)
+	local black_quartz_stairs = registerBlock
+	(	
+		"black_quartz_stairs", "Black Quartz Stairs", "res/blocks/black_quartz_block1.png",	
+		BlockDefinition.new	(	{	hardness = 2.5,	resistance = 2.5,	shape = "stairs",	lightBlocking = 0,	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
 	)
 	local black_quartz_pillar = registerBlock
 	(	
 		"black_quartz_pillar", "Black Quartz Pillar", "res/blocks/black_quartz_brick2.png",	
 		BlockDefinition.new	(	{	hardness = 2.5,	resistance = 2.5,	sound = "stone",	tool = EBlockTool.Pickaxe,	topTexture = "res/blocks/black_quartz_brick3.png",	bottomTexture = "res/blocks/black_quartz_brick3.png"	}	)
+	)
+	local black_quartz_chiseled = registerBlock
+	(	
+		"black_quartz_chiseled", "Chiseled Black Quartz", "res/blocks/black_quartz_brick4.png",	
+		BlockDefinition.new	(	{	hardness = 2.5,	resistance = 2.5,	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
 	)
 	local black_quartz_brick = registerBlock
 	(	
@@ -212,12 +227,12 @@ function main()
 	local black_quartz_brick_slab = registerBlock
 	(	
 		"black_quartz_brick_slab", "Black Quartz Brick Slab", "res/blocks/black_quartz_brick1.png",	
-		BlockDefinition.new	(	{	hardness = 2.5,	resistance = 2.5,	shape = "slab",	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
+		BlockDefinition.new	(	{	hardness = 2.5,	resistance = 2.5,	shape = "slab",	lightBlocking = 0,	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
 	)
 	local black_quartz_brick_stairs = registerBlock
 	(	
 		"black_quartz_brick_stairs", "Black Quartz Brick Stairs", "res/blocks/black_quartz_brick1.png",	
-		BlockDefinition.new	(	{	hardness = 2.5,	resistance = 2.5,	shape = "stairs",	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
+		BlockDefinition.new	(	{	hardness = 2.5,	resistance = 2.5,	shape = "stairs",	lightBlocking = 0,	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
 	)
 	
 	registerShapedRecipe
@@ -600,5 +615,149 @@ function main()
 		{s = "bblocks:snow_brick"},
 		"bblocks:snow_brick_stairs",
 		{count = 6, group = ERecipeGroup.Structure}
+	)
+	registerShapedRecipe
+	(
+		"recipe_obsidian_glass",
+		{
+			" o ",
+			"o o",
+			" o "
+		},
+		{o = "minecraft:obsidian"},
+		"bblocks:obsidian_glass",
+		{count = 4, group = ERecipeGroup.Structure}
+	)
+	registerShapedRecipe
+	(
+		"recipe_lamp",
+		{
+			"ggg",
+			"gpg",
+			"ggg"
+		},
+		{g = "minecraft:glowstone_dust", p = "minecraft:glass"},
+		"bblocks:lamp",
+		{count = 2, group = ERecipeGroup.Structure}
+	)
+	registerShapelessRecipe
+	(
+		"recipe_lamp",
+		{
+			"bblocks:lamp"
+		},
+		"bblocks:ambient_lamp",
+		{count = 1, group = ERecipeGroup.Structure}
+	)
+	registerShapedRecipe
+	(
+		"recipe_snow_lamp",
+		{
+			"sss",
+			"sts",
+			"sss"
+		},
+		{s = "minecraft:snow", t = "minecraft:torch"},
+		"bblocks:snow_lamp",
+		{count = 2, group = ERecipeGroup.Structure}
+	)
+	registerShapedRecipe
+	(
+		"recipe_black_quartz_block",
+		{
+			" q ",
+			"qcq",
+			" q "
+		},
+		{q = "minecraft:quartz_block", c = "minecraft:coal"},
+		"bblocks:black_quartz_block",
+		{count = 4, group = ERecipeGroup.Structure}
+	)
+	registerShapedRecipe
+	(
+		"recipe_black_quartz_slab",
+		{
+			"sss",
+		},
+		{s = "bblocks:black_quartz_block"},
+		"bblocks:black_quartz_slab",
+		{count = 6, group = ERecipeGroup.Structure}
+	)
+	registerShapedRecipe
+	(
+		"recipe_black_quartz_stairs",
+		{
+			"s  ",
+			"ss ",
+			"sss"
+		},
+		{s = "bblocks:black_quartz_block"},
+		"bblocks:black_quartz_stairs",
+		{count = 6, group = ERecipeGroup.Structure}
+	)
+	registerShapedRecipe
+	(
+		"recipe_black_quartz_slab",
+		{
+			"sss",
+		},
+		{s = "bblocks:black_quartz_block"},
+		"bblocks:black_quartz_slab",
+		{count = 6, group = ERecipeGroup.Structure}
+	)
+	registerShapedRecipe
+	(
+		"recipe_black_quartz_pillar",
+		{
+			"s",
+			"s",
+		},
+		{s = "bblocks:black_quartz_block"},
+		"bblocks:black_quartz_pillar",
+		{count = 2, group = ERecipeGroup.Structure}
+	)
+	registerShapedRecipe
+	(
+		"recipe_black_quartz_brick",
+		{
+			"ss",
+			"ss",
+		},
+		{s = "bblocks:black_quartz_block"},
+		"bblocks:black_quartz_brick",
+		{count = 4, group = ERecipeGroup.Structure}
+	)
+	registerShapedRecipe
+	(
+		"recipe_black_quartz_brick_stairs",
+		{
+			"s  ",
+			"ss ",
+			"sss"
+		},
+		{s = "bblocks:black_quartz_brick"},
+		"bblocks:black_quartz_brick_stairs",
+		{count = 6, group = ERecipeGroup.Structure}
+	)
+	registerShapedRecipe
+	(
+		"recipe_black_quartz_brick_slab",
+		{
+			"sss",
+		},
+		{s = "bblocks:black_quartz_brick"},
+		"bblocks:black_quartz_brick_slab",
+		{count = 6, group = ERecipeGroup.Structure}
+	)
+	registerShapedRecipe
+	(
+		"recipe_black_quartz_chiseled",
+		{
+			"s",
+			"s",
+		},
+		{s = "bblocks:black_quartz_slab"},
+		"bblocks:black_quartz_chiseled",
+		{count = 1, group = ERecipeGroup.Structure}
 	)
 end
