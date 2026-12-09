@@ -74,6 +74,16 @@ function main()
 		"green_apple_leaves", "Green Apple Leaves", "res/blocks/plants/green_apple_leaves.png",
 		BlockDefinition.new	(	{	hardness = .2,	resistance = .2,	sound = "grass",	tool = EBlockTool.Hoe,	drop = "vestige:green_apple",	dropMin = 2,	dropMax = 5,	transparent = true,	}	)
 	)
+	local blue_mushroom_block = registerBlock
+	(
+		"blue_mushroom_block", "Blue Mushroom Block", "res/blocks/blue_mushroom_block.png",
+		BlockDefinition.new	(	{	hardness = .2,	resistance = .5,	sound = "snow",	tool = EBlockTool.Hoe,	drop = "vestige:blue_mushroom",	dropChance = .33	}	)
+	)
+	local blue_mushroom_stem = registerBlock
+	(
+		"blue_mushroom_stem", "Blue Mushroom Stem", "res/blocks/blue_mushroom_stem1.png",
+		BlockDefinition.new	(	{	hardness = .2,	resistance = .2,	sound = "snow",	tool = EBlockTool.Hoe,	drop = "vestige:blue_mushroom",	dropChance = .33,	topTexture = "res/blocks/blue_mushroom_stem2.png",	bottomTexture = "res/blocks/blue_mushroom_stem2.png"	}	)
+	)
 	local enchanted_frame = registerBlock
 	(
 		"enchanted_frame", "Enchanted Frame", "res/blocks/borderworld/enchanted_frame1.png",
@@ -172,7 +182,7 @@ function main()
 	local borderstone_uranium = registerBlock
 	(
 		"borderstone_uranium", "Borderstone Uranium Ore", "res/blocks/borderworld/ores/borderstone_ore10.png",
-		BlockDefinition.new	(	{	hardness = 3,	resistance = 12,	sound = "stone",	tool = EBlockTool.Pickaxe,	drop = "vestige:depleted_uranium",	dropMin = 4,	dropMax = 5,	}	)
+		BlockDefinition.new	(	{	hardness = 6,	resistance = 12,	sound = "stone",	tool = EBlockTool.Pickaxe,	drop = "vestige:depleted_uranium",	dropMin = 1,	dropMax = 1,	}	)
 	)
 	local borderite = registerBlock
 	(
@@ -207,12 +217,12 @@ function main()
 	local orchid = registerPlant
 	(
 		"orchid", "Orchid", "res/blocks/borderworld/orchid.png",
-		{	soil = {	"vestige:sleeping_sand",	"vestige:borderstone",	"vestige:bordercrust",	"vestige:mush_block",	"minecraft:sand",	"minecraft:stained_sand",	"minecraft:grass_block",	"minecraft:netherrack",	"minecraft:white_stone",	"minecraft:veloett_grass",	"minecraft:nugrass",	}	}
+		{	soil = {	"vestige:sleeping_sand",	"vestige:borderstone",	"vestige:bordercrust",	"vestige:mush_block",	"minecraft:gravel",	"minecraft:sand",	"minecraft:stained_sand",	"minecraft:grass_block",	"minecraft:netherrack",	"minecraft:white_stone",	"minecraft:veloett_grass",	"minecraft:nugrass",	}	}
 	)
 	local spikebulb = registerPlant
 	(
 		"spikebulb", "Spikebulb", "res/blocks/borderworld/spikebulb.png",
-		{	soil = {	"vestige:sleeping_sand",	"vestige:borderstone",	"vestige:bordercrust",	"vestige:mush_block",	"minecraft:sand",	"minecraft:stained_sand",	"minecraft:grass_block",	"minecraft:netherrack",	"minecraft:white_stone",	"minecraft:veloett_grass",	"minecraft:nugrass",	}	}
+		{	soil = {	"vestige:sleeping_sand",	"vestige:borderstone",	"vestige:bordercrust",	"vestige:mush_block",	"minecraft:gravel",	"minecraft:sand",	"minecraft:stained_sand",	"minecraft:grass_block",	"minecraft:netherrack",	"minecraft:white_stone",	"minecraft:veloett_grass",	"minecraft:nugrass",	}	}
 	)
 	local weeds = registerPlant
 	(
@@ -229,6 +239,7 @@ function main()
 		"blue_mushroom", "Blue Mushroom", "res/blocks/plants/blue_mushroom.png",
 		{	soil = {	"minecraft:grass_block",	"minecraft:dirt",	"minecraft:stone"	}	}
 	)
+	
 	
 	local tier_nethervice = registerItemTier
 	(
@@ -270,7 +281,7 @@ function main()
 	)
 	local tier_armor_uranium = registerArmorMaterial
 	(
-		"tier_armor_uranium",	{	durabilityMultiplier = 42, head = 6, torso = 8, legs = 6, feet = 6, ench = 28,	}
+		"tier_armor_uranium",	{	durabilityMultiplier = 46, head = 6, torso = 8, legs = 6, feet = 6, ench = 28,	}
 	)
 	local uranium_sword = registerItem("uranium_sword", "Uranium Sword", "res/tools/uranium_tools1.png", ItemDefinition.new({ base = EBaseItem.Weapon, customTier = tier_uranium, material = EItemMaterial.Iron, maxStackSize = 1 }))
 	local uranium_shovel = registerItem("uranium_shovel", "Uranium Shovel", "res/tools/uranium_tools2.png", ItemDefinition.new({ base = EBaseItem.Shovel, customTier = tier_uranium, material = EItemMaterial.Iron, maxStackSize = 1 }))
@@ -281,6 +292,11 @@ function main()
 	local uranium_chestplate = registerItem("uranium_chestplate", "Uranium Chestplate", "res/armor/uranium_armor2.png", ItemDefinition.new({ base = EBaseItem.Chestplate, armorSet = "tier_armor_uranium", customArmorMaterial = tier_armor_uranium, maxStackSize = 1 }))
 	local uranium_leggings = registerItem("uranium_leggings", "Uranium Leggings", "res/armor/uranium_armor3.png", ItemDefinition.new({ base = EBaseItem.Leggings, armorSet = "tier_armor_uranium", customArmorMaterial = tier_armor_uranium, maxStackSize = 1 }))
 	local uranium_boots = registerItem("uranium_boots", "Uranium Boots", "res/armor/uranium_armor4.png", ItemDefinition.new({ base = EBaseItem.Boots, armorSet = "tier_armor_uranium", customArmorMaterial = tier_armor_uranium, maxStackSize = 1 }))
+	local tier_armor_special = registerArmorMaterial
+	(
+		"tier_armor_special",	{	durabilityMultiplier = 1, head = 0, torso = 0, legs = 0, feet = 0, ench = 15,	}
+	)
+	local crystal_boots = registerItem("crystal_boots", "Crystal Boots", "res/armor/crystal_boots.png", ItemDefinition.new({ base = EBaseItem.Boots, armorSet = "tier_armor_special", customArmorMaterial = tier_armor_special, maxStackSize = 1 }))
 	local topaz = registerItem
 	(
 		"topaz", "Topaz", "res/items/topaz",
@@ -300,6 +316,11 @@ function main()
 	(
 		"crystal_shards", "Crystal Shards", "res/items/crystal_shards",
 		ItemDefinition.new	(	{	base = EBaseItem.Ingot,	material = EItemMaterial.Diamond	}	)
+	)
+	local crystal_pellets = registerItem
+	(
+		"crystal_pellets", "Crystal Pellets", "res/items/crystal_shards",
+		ItemDefinition.new	(	{	base = EBaseItem.Throwable,	material = EItemMaterial.Diamond,	maxStackSize = 16,	projectile = {	damage = 3,	throwPower = 3,	trail = "ender", particle = "ender",	explosionPower = 0	}	}	)
 	)
 	local synth_pearl = registerItem
 	(
@@ -326,14 +347,19 @@ function main()
 		"chicken_dinner", "Chicken Dinner", "res/items/food/chicken_dinner",
 		ItemDefinition.new	(	{	base = EBaseItem.Food_Bread,	nutrition = 9,	saturationMod = .75,	isMeat = true,	}	)
 	)
+	local blue_mushroom_soup = registerItem
+	(
+		"blue_mushroom_soup", "Blue Mushroom Soup", "res/items/food/blue_mushroom_soup",
+		ItemDefinition.new	(	{	base = EBaseItem.Food_Bread,	nutrition = 0,	saturationMod = 0.2,	isMeat = false,	canAlwaysEat = true,	maxStackSize = 1	}	)
+	)
 	registerShapedRecipe
 	(
 		"recipe_enderpearl",
 		{
-			"em",
+			"gm",
 			"ms"
 		},
-		{s = "vestige:synth_pearl", m = "minecraft:magma_cream", e = "minecraft:spider_eye"},
+		{s = "vestige:synth_pearl", m = "minecraft:magma_cream", g = "minecraft:gunpowder"},
 		"minecraft:ender_pearl",
 		{count = 2, group = ERecipeGroup.Transport}
 	)
@@ -417,6 +443,15 @@ function main()
 	)
 	registerShapelessRecipe
 	(
+		"recipe_blue_mushroom_soup",
+		{
+			"vestige:blue_mushroom",	"minecraft:bowl"
+		},
+		"vestige:blue_mushroom_soup",
+		{count = 1, group = ERecipeGroup.Food}
+	)
+	registerShapelessRecipe
+	(
 		"recipe_chicken_dinner",
 		{
 			"minecraft:cooked_chicken",	"minecraft:baked_potato",	"minecraft:carrot"
@@ -436,15 +471,14 @@ function main()
 		"vestige:apple_pie",
 		{count = 2, group = ERecipeGroup.Food}
 	)
-	registerShapedRecipe
+	registerShapelessRecipe
 	(
 		"recipe_synthpearl",
 		{
-			"rgb",
+			"minecraft:rotten_flesh",	"minecraft:gunpowder",	"minecraft:bone",
 		},
-		{r = "minecraft:rotten_flesh", g = "minecraft:gunpowder", b = "minecraft:bone"},
 		"vestige:synth_pearl",
-		{count = 2, group = ERecipeGroup.Food}
+		{count = 3, group = ERecipeGroup.Food}
 	)
 	registerShapelessRecipe
 	(
@@ -648,6 +682,15 @@ function main()
 		"vestige:solidshard",
 		{count = 1, group = ERecipeGroup.Structure}
 	)
+	registerShapelessRecipe
+	(
+		"recipe_solidshard",
+		{
+			"vestige:crystal_shards"
+		},
+		"vestige:crystal_pellets",
+		{count = 8, group = ERecipeGroup.Structure}
+	)
 	registerShapedRecipe
 	(
 		"recipe_enchanted_frame",
@@ -788,7 +831,7 @@ function main()
 			"t",
 			"s"
 		},
-		{t = "vestige:topaz_block", s = "minecraft:stick"},
+		{t = "vestige:topaz_block", s = "vestige:topaz"},
 		"vestige:topaz_sword",
 		{count = 1, group = ERecipeGroup.Tool}
 	)
@@ -800,7 +843,7 @@ function main()
 			"s",
 			"s"
 		},
-		{t = "vestige:topaz_block", s = "minecraft:stick"},
+		{t = "vestige:topaz_block", s = "vestige:topaz"},
 		"vestige:topaz_shovel",
 		{count = 1, group = ERecipeGroup.Tool}
 	)
@@ -812,7 +855,7 @@ function main()
 			" s ",
 			" s "
 		},
-		{t = "vestige:topaz_block", s = "minecraft:stick"},
+		{t = "vestige:topaz_block", s = "vestige:topaz"},
 		"vestige:topaz_pickaxe",
 		{count = 1, group = ERecipeGroup.Tool}
 	)
@@ -824,7 +867,7 @@ function main()
 			"st",
 			"s "
 		},
-		{t = "vestige:topaz_block", s = "minecraft:stick"},
+		{t = "vestige:topaz_block", s = "vestige:topaz"},
 		"vestige:topaz_axe",
 		{count = 1, group = ERecipeGroup.Tool}
 	)
@@ -836,7 +879,7 @@ function main()
 			"s ",
 			"s "
 		},
-		{t = "vestige:topaz_block", s = "minecraft:stick"},
+		{t = "vestige:topaz_block", s = "vestige:topaz"},
 		"vestige:topaz_hoe",
 		{count = 1, group = ERecipeGroup.Tool}
 	)
@@ -844,8 +887,8 @@ function main()
 	(
 		"recipe_topaz_helmet",
 		{
-			"ttt",
-			"c c"
+			"ccc",
+			"t t"
 		},
 		{t = "vestige:topaz_block",	c = "vestige:topaz"},
 		"vestige:topaz_helmet",
@@ -856,8 +899,8 @@ function main()
 		"recipe_topaz_chestplate",
 		{
 			"c c",
-			"ttt",
-			"ctc"
+			"tct",
+			"ccc"
 		},
 		{t = "vestige:topaz_block",	c = "vestige:topaz"},
 		"vestige:topaz_chestplate",
@@ -867,9 +910,9 @@ function main()
 	(
 		"recipe_topaz_leggings",
 		{
-			"tct",
-			"c c",
-			"t t"
+			"ccc",
+			"t t",
+			"c c"
 		},
 		{t = "vestige:topaz_block", c = "vestige:topaz"},
 		"vestige:topaz_leggings",
@@ -879,7 +922,7 @@ function main()
 	(
 		"recipe_topaz_boots",
 		{
-			"c c",
+			"t t",
 			"c c",
 		},
 		{t = "vestige:topaz_block",	c = "vestige:topaz"},
@@ -950,7 +993,7 @@ function main()
 	(
 		"recipe_uranium_helmet",
 		{
-			"ooo",
+			"oto",
 			"t t"
 		},
 		{t = "vestige:uranium", o = "minecraft:obsidian"},
@@ -962,8 +1005,8 @@ function main()
 		"recipe_uranium_chestplate",
 		{
 			"t t",
-			"ooo",
-			"tot"
+			"oto",
+			"ttt"
 		},
 		{t = "vestige:uranium", o = "minecraft:obsidian"},
 		"vestige:uranium_chestplate",
@@ -990,6 +1033,18 @@ function main()
 		},
 		{t = "vestige:uranium", o = "minecraft:obsidian"},
 		"vestige:uranium_boots",
+		{count = 1, group = ERecipeGroup.Armour}
+	)
+	registerShapedRecipe
+	(
+		"recipe_crystal_boots",
+		{
+			"o o",
+			"t t",
+			"t t",
+		},
+		{t = "vestige:crystal_shards", o = "minecraft:evupul_wing"},
+		"vestige:crystal_boots",
 		{count = 1, group = ERecipeGroup.Armour}
 	)
 	registerSmeltingRecipe
@@ -1105,7 +1160,7 @@ function main()
 			grassColor = 0xB5FFF8,
 			foliageColor = 0xC7FFF9,
 			waterColor = 0x4F8EE0,
-			skyColor = 0x8AC8FF,
+			skyColor = 0xBCD1E0,
 			snow = true,
 			rain = true,
 			temperature = -.67,
@@ -1119,6 +1174,19 @@ function main()
 			surface = "minecraft:grass_block",
 			filler = "minecraft:dirt",
 			tallGrass = "minecraft:tallgrass",
+			mobSpawns = 
+			{
+				{	mob = "creeper",	weight = 3, min = 1, max = 2,	},
+				{	mob = "skeleton",	weight = 5, min = 1, max = 7,	},
+				{	mob = "spider",	weight = 5, min = 1, max = 3,	},
+				{	mob = "zombice",	weight = 5, min = 3, max = 7,	},
+				{	mob = "zombie",	weight = 5, min = 1, max = 3,	},
+				{	mob = "enderman",	weight = 8, min = 1, max = 3,	},
+				{	mob = "cow",	weight = 2, min = 1, max = 2,	},
+				{	mob = "chicken",	weight = 10, min = 1, max = 3,	},
+				{	mob = "sheep",	weight = 10, min = 1, max = 3,	},
+				{	mob = "horse",	weight = 12, min = 2, max = 3,	},
+			}
 		}
 	)
 	local gravelplains = registerBiome
@@ -1130,7 +1198,7 @@ function main()
 			grassColor = 0xBAA67F,
 			foliageColor = 0xBAA67F,
 			waterColor = 0xBAA67F,
-			skyColor = 0x7DCFFF,
+			skyColor = 0x08679F,
 			snow = false,
 			rain = true,
 			temperature = .82,
@@ -1155,7 +1223,7 @@ function main()
 			grassColor = 0xFFF500,
 			foliageColor = 0xFFF500,
 			waterColor = 0x3F76E4,
-			skyColor = 0x4861CF,
+			skyColor = 0xEBC3A4,
 			snow = false,
 			rain = true,
 			temperature = .67,
@@ -1175,6 +1243,20 @@ function main()
 			surface = "minecraft:grass_block",
 			filler = "minecraft:dirt",
 			tallGrass = "minecraft:tallgrass",
+			mobSpawns = 
+			{
+				{	mob = "creeper",	weight = 8, min = 1, max = 2,	},
+				{	mob = "skeleton",	weight = 8, min = 1, max = 2,	},
+				{	mob = "spider",	weight = 6, min = 1, max = 2,	},
+				{	mob = "husk",	weight = 8, min = 1, max = 3,	},
+				{	mob = "zombie",	weight = 5, min = 1, max = 2,	},
+				{	mob = "enderman",	weight = 12, min = 1, max = 2,	},
+				{	mob = "cow",	weight = 8, min = 1, max = 2,	},
+				{	mob = "pig",	weight = 1, min = 1, max = 2,	},
+				{	mob = "chicken",	weight = 5, min = 1, max = 2,	},
+				{	mob = "sheep",	weight = 1, min = 1, max = 1,	},
+				{	mob = "horse",	weight = 15, min = 1, max = 2,	},
+			}
 		}
 	)
 	local mushroomtrail = registerBiome
@@ -1186,7 +1268,7 @@ function main()
 			grassColor = 0x5775F2,
 			foliageColor = 0x728CF7,
 			waterColor = 0x4AACFF,
-			skyColor = 0x5166CF,
+			skyColor = 0x7D90FF,
 			snow = false,
 			rain = true,
 			temperature = .225,
@@ -1206,6 +1288,17 @@ function main()
 			surface = "minecraft:grass_block",
 			filler = "minecraft:dirt",
 			tallGrass = "minecraft:tallgrass",
+			mobSpawns = 
+			{
+				{	mob = "creeper",	weight = 7, min = 1, max = 2,	},
+				{	mob = "skeleton",	weight = 12, min = 1, max = 2,	},
+				{	mob = "spider",	weight = 12, min = 1, max = 3,	},
+				{	mob = "zombie",	weight = 12, min = 1, max = 3,	},
+				{	mob = "enderman",	weight = 10, min = 1, max = 3,	},
+				{	mob = "cow",	weight = 1, min = 1, max = 2,	},
+				{	mob = "chicken",	weight = 12, min = 1, max = 3,	},
+				{	mob = "sheep",	weight = 1, min = 1, max = 3,	},
+			}
 		}
 	)
 	local borderworld_biome = registerBiome
@@ -1236,14 +1329,13 @@ function main()
 			tallGrass = "vestige:orchid",
 			mobSpawns = 
 			{
-				{	mob = "husk",	weight = 30, min = 4, max = 16,	},
-				{	mob = "zombice",	weight = 30, min = 4, max = 16,	},
-				{	mob = "evupul",	weight = 30, min = 1, max = 16,	},
-				{	mob = "creeper",	weight = 60, min = 1, max = 16,	},
-				{	mob = "skeleton",	weight = 60, min = 1, max = 16,	},
-				{	mob = "spider",	weight = 60, min = 1, max = 16,	},
-				{	mob = "zombie",	weight = 60, min = 1, max = 16,	},
-				{	mob = "enderman",	weight = 60, min = 1, max = 16,	},
+				{	mob = "husk",	weight = 10, min = 1, max = 4,	},
+				{	mob = "zombice",	weight = 10, min = 1, max = 4,	},
+				{	mob = "evupul",	weight = 8, min = 1, max = 5,	},
+				{	mob = "creeper",	weight = 3, min = 1, max = 2,	},
+				{	mob = "skeleton",	weight = 5, min = 1, max = 2,	},
+				{	mob = "spider",	weight = 8, min = 2, max = 9,	},
+				{	mob = "enderman",	weight = 20, min = 1, max = 3,	},
 			}
 		}
 	)

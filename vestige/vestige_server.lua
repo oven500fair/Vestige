@@ -58,41 +58,6 @@ function main()
 			end
 		}
 	)
-	local ft_glowing_sphere = registerFeature
-	(
-		"ft_glowing_sphere",
-		{
-			biomes = {	"vestige:deepzone_biome"	},
-			dimensions  = {	"vestige:deepzone"	},
-			count = 2,
-			chance = .25,
-			placement = {	mode = "surface",	ground = {	"vestige:deepsoil"	}	},
-			place = function(world)
-				local solidshard = world:block("vestige:solidshard")
-				local glowstone = world:block("minecraft:glowstone")
-				local glowing_nustone = world:block("minecraft:glowing_nustone")
-				local size = world:randomInt(5, 7)
-				for worldY = -size, size do
-					for worldX = -size, size do
-						for worldZ = -size, size do
-							if size * size > (worldX * worldX + worldZ * worldZ + worldY * worldY) then
-								local randomBlock = world:randomInt(0, 6)
-								if randomBlock == 4 then
-								world:set(worldX, worldY - size, worldZ, solidshard)
-								end
-								if randomBlock == 5 then
-								world:set(worldX, worldY - size, worldZ, glowstone)
-								end
-								if randomBlock == 6 then
-								world:set(worldX, worldY - size, worldZ, glowing_nustone)
-								end
-							end
-						end
-					end
-				end
-			end
-		}
-	)
 	local ft_wintertree = registerFeature
 	(
 		"ft_wintertree",
@@ -138,8 +103,10 @@ function main()
 			chance = 1,
 			placement = {	mode = "surface",	ground = {	"minecraft:grass_block"	}	},
 			place = function(world)
-				local winter_leaves = world:block("minecraft:spruce_leaves")
+				--local winter_leaves = world:block("minecraft:spruce_leaves")
+				local winter_leaves = world:block("vestige:blue_mushroom_block")
 				local winter_log = world:block("minecraft:spruce_log")
+				local mushroom_stem = world:block("vestige:blue_mushroom_stem")
 				local Height = world:randomInt(15, 17)
 				local LeafHeight = Height - 4
 				
@@ -155,10 +122,10 @@ function main()
 				--Generate Trunk
 				for worldY = 0, Height - 1 do
 					world:set(0, worldY, 0, winter_log)
-					world:set(1, worldY, 0, winter_log)
-					world:set(-1, worldY, 0, winter_log)
-					world:set(0, worldY, 1, winter_log)
-					world:set(0, worldY, -1, winter_log)
+					world:set(1, worldY, 0, mushroom_stem)
+					world:set(-1, worldY, 0, mushroom_stem)
+					world:set(0, worldY, 1, mushroom_stem)
+					world:set(0, worldY, -1, mushroom_stem)
 				end
 				--Generate Branches
 				for worldY = LeafHeight + 1, Height - 1, 2 do
@@ -166,7 +133,7 @@ function main()
 					for worldX = -radius, radius do
 						for worldZ = -radius, radius do
 							if worldX == worldZ or worldX == -worldZ or worldX == 0 or worldZ == 0 then
-								world:set(worldX, worldY, worldZ, winter_log)
+								world:set(worldX, worldY, worldZ, mushroom_stem)
 							end
 						end
 					end
@@ -324,10 +291,10 @@ function main()
 		"vestige:uranium_ore",
 		{
 			target = "minecraft:nustone",
-			size = 13,
-			yMin = 16,
-			yMax = 80,
-			count = 30,
+			size = 12,
+			yMin = 15,
+			yMax = 90,
+			count = 32,
 			dimension = 4,
 		}
 	)
@@ -363,10 +330,10 @@ function main()
 		"vestige:solidshard",
 		{
 			target = "vestige:borderstone",
-			size = 7,
+			size = 13,
 			yMin = 5,
 			yMax = 85,
-			count = 12,
+			count = 13,
 			dimension = 13,
 		}
 	)
@@ -376,7 +343,7 @@ function main()
 		"vestige:packed_flint",
 		{
 			target = "vestige:borderstone",
-			size = 7,
+			size = 8,
 			yMin = 60,
 			yMax = 85,
 			count = 12,
@@ -593,6 +560,21 @@ function main()
 	)
 	registerEvent
 	(
+		"ItemCompleteUseEvent", function(event)
+			if event.itemId ~= "vestige:blue_mushroom_soup" then return end
+			event.player:heal(5)
+		end
+	)
+	registerEvent
+	(
+		"PlayerItemInteractEvent", function(event)
+			if getIdFromString("vestige:uranium") == event.item.id then
+				event.player:addEffect(Effect.Poison, 40, 0)
+			end
+		end
+	)
+	registerEvent
+	(
 		"BlockUseEvent", function(event)
 			if event.block.id ~= "vestige:health_station" then return end
 			if event.player:getHealth(event.player) >= 20 then 
@@ -606,15 +588,38 @@ function main()
 	registerEvent
 	(
 		"ItemTickEvent", function(event)
+			if event.slot == 36 and not event.player:hasEffect(Effect.JumpBoost) and getIdFromString("vestige:crystal_boots") == event.item.id then
+				event.player:addEffect(Effect.JumpBoost, 100, 1)
+			end
+		end
+	)
+	registerEvent
+	(
+		"ItemTickEvent", function(event)
 			if event.slot == 36 and not event.player:hasEffect(Effect.FireResistance) and getIdFromString("vestige:nethervice_boots") == event.item.id then
 				event.player:addEffect(Effect.FireResistance, 100, 0)
 			end
+		end
+	)
+	registerEvent
+	(
+		"ItemTickEvent", function(event)
 			if event.slot == 37 and not event.player:hasEffect(Effect.FireResistance) and getIdFromString("vestige:nethervice_leggings") == event.item.id then
 				event.player:addEffect(Effect.FireResistance, 100, 0)
 			end
+		end
+	)
+	registerEvent
+	(
+		"ItemTickEvent", function(event)
 			if event.slot == 38 and not event.player:hasEffect(Effect.FireResistance) and getIdFromString("vestige:nethervice_chestplate") == event.item.id then
 				event.player:addEffect(Effect.FireResistance, 100, 0)
 			end
+		end
+	)
+	registerEvent
+	(
+		"ItemTickEvent", function(event)
 			if event.slot == 39 and not event.player:hasEffect(Effect.FireResistance) and getIdFromString("vestige:nethervice_helmet") == event.item.id then
 				event.player:addEffect(Effect.FireResistance, 100, 0)
 			end
