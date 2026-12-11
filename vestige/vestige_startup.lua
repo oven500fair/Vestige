@@ -137,7 +137,7 @@ function main()
 	local bordercrust = registerBlock
 	(
 		"bordercrust", "Bordercrust", "res/blocks/borderworld/bordercrust.png",
-		BlockDefinition.new	(	{	hardness = 3,	resistance = 3,	sound = "stone",	tool = EBlockTool.Pickaxe	}	)
+		BlockDefinition.new	(	{	hardness = 3,	resistance = 3,	sound = "stone",	tool = EBlockTool.Pickaxe, drop = "vestige:border_clump", dropMin = 4, dropMax = 4,	}	)
 	)
 	local borderstone_coal = registerBlock
 	(
@@ -317,10 +317,10 @@ function main()
 		"crystal_shards", "Crystal Shards", "res/items/crystal_shards",
 		ItemDefinition.new	(	{	base = EBaseItem.Ingot,	material = EItemMaterial.Diamond	}	)
 	)
-	local crystal_pellets = registerItem
+	local border_clump = registerItem
 	(
-		"crystal_pellets", "Crystal Pellets", "res/items/crystal_shards",
-		ItemDefinition.new	(	{	base = EBaseItem.Throwable,	material = EItemMaterial.Diamond,	maxStackSize = 16,	projectile = {	damage = 3,	throwPower = 3,	trail = "ender", particle = "ender",	explosionPower = 0	}	}	)
+		"border_clump", "Border Clump", "res/items/border_clump",
+		ItemDefinition.new	(	{	base = EBaseItem.Throwable,	material = EItemMaterial.Diamond,	maxStackSize = 16,	projectile = {	damage = 3,	throwPower = 1.5,	trail = "ender", particle = "ender",	explosionPower = 0	}	}	)
 	)
 	local synth_pearl = registerItem
 	(
@@ -350,7 +350,7 @@ function main()
 	local blue_mushroom_soup = registerItem
 	(
 		"blue_mushroom_soup", "Blue Mushroom Soup", "res/items/food/blue_mushroom_soup",
-		ItemDefinition.new	(	{	base = EBaseItem.Food_Bread,	nutrition = 0,	saturationMod = 0.2,	isMeat = false,	canAlwaysEat = true,	maxStackSize = 1	}	)
+		ItemDefinition.new	(	{	base = EBaseItem.Food_Bread,	nutrition = 2,	saturationMod = 0.5,	isMeat = false,	canAlwaysEat = true,	maxStackSize = 1	}	)
 	)
 	registerShapedRecipe
 	(
@@ -568,6 +568,28 @@ function main()
 	)
 	registerShapedRecipe
 	(
+		"recipe_solidshard",
+		{
+			"cc",
+			"cc",
+		},
+		{c = "vestige:crystal_shards"},
+		"vestige:solidshard",
+		{count = 1, group = ERecipeGroup.Structure}
+	)
+	registerShapedRecipe
+	(
+		"recipe_bordercrust",
+		{
+			"cc",
+			"cc",
+		},
+		{c = "vestige:border_clump"},
+		"vestige:bordercrust",
+		{count = 1, group = ERecipeGroup.Structure}
+	)
+	registerShapedRecipe
+	(
 		"recipe_mush_block",
 		{
 			"aa",
@@ -611,6 +633,18 @@ function main()
 		"vestige:green_apple_leaves",
 		{count = 4, group = ERecipeGroup.Structure}
 	)
+	registerShapedRecipe
+	(
+		"recipe_uranium_block",
+		{
+			"uuu",
+			"uuu",
+			"uuu"
+		},
+		{u = "vestige:uranium"},
+		"vestige:uranium_block",
+		{count = 1, group = ERecipeGroup.Structure}
+	)
 	registerShapelessRecipe
 	(
 		"recipe_topaz_formation",
@@ -629,18 +663,6 @@ function main()
 		},
 		{t = "vestige:topaz"},
 		"vestige:topaz_block",
-		{count = 1, group = ERecipeGroup.Structure}
-	)
-	registerShapedRecipe
-	(
-		"recipe_uranium_block",
-		{
-			"uuu",
-			"uuu",
-			"uuu"
-		},
-		{u = "vestige:uranium"},
-		"vestige:uranium_block",
 		{count = 1, group = ERecipeGroup.Structure}
 	)
 	registerShapelessRecipe
@@ -673,31 +695,11 @@ function main()
 	)
 	registerShapedRecipe
 	(
-		"recipe_solidshard",
-		{
-			"cc",
-			"cc",
-		},
-		{c = "vestige:crystal_shards"},
-		"vestige:solidshard",
-		{count = 1, group = ERecipeGroup.Structure}
-	)
-	registerShapelessRecipe
-	(
-		"recipe_solidshard",
-		{
-			"vestige:crystal_shards"
-		},
-		"vestige:crystal_pellets",
-		{count = 8, group = ERecipeGroup.Structure}
-	)
-	registerShapedRecipe
-	(
 		"recipe_enchanted_frame",
 		{
-			"grg",
-			"rrr",
-			"grg"
+			" r ",
+			"rgr",
+			" r "
 		},
 		{r = "minecraft:redstone",	g = "minecraft:gold_ingot"},
 		"vestige:enchanted_frame",
@@ -1141,11 +1143,16 @@ function main()
 			downfall = .93,
 			size = 384,
 			scale = 1.2,
-			frequency = 9,
+			frequency = 7,
 			depth = 0.33,
-			grassCount = 2,
-			flowerCount = 1,
-			reedsCount = 1,
+			grassCount = 3,
+			flowerCount = 2,
+			reedsCount = 6,
+			mushroomCount = 0,
+			waterlilyCount = 0,
+			sandCount = 12,
+			clayCount = 2,
+			gravelCount = 2,
 			surface = "minecraft:grass_block",
 			filler = "minecraft:dirt",
 			tallGrass = "minecraft:tallgrass",
@@ -1169,8 +1176,14 @@ function main()
 			scale = .2,
 			frequency = 9,
 			depth = 0.33,
-			grassCount = 1,
+			grassCount = 2,
 			flowerCount = 0,
+			reedsCount = 0,
+			mushroomCount = 0,
+			waterlilyCount = 0,
+			sandCount = 0,
+			clayCount = 2,
+			gravelCount = 2,
 			surface = "minecraft:grass_block",
 			filler = "minecraft:dirt",
 			tallGrass = "minecraft:tallgrass",
@@ -1205,10 +1218,16 @@ function main()
 			downfall = .13,
 			size = 384,
 			scale = .7,
-			frequency = 9,
+			frequency = 7,
 			depth = 0.33,
 			grassCount = 2,
 			flowerCount = 0,
+			reedsCount = 0,
+			mushroomCount = 0,
+			waterlilyCount = 0,
+			sandCount = 0,
+			clayCount = 6,
+			gravelCount = 8,
 			surface = "minecraft:gravel",
 			filler = "minecraft:gravel",
 			tallGrass = "vestige:weeds",
@@ -1232,7 +1251,7 @@ function main()
 			scale = .1,
 			frequency = 9,
 			depth = 0.5,
-			grassCount = 4,
+			grassCount = 5,
 			flowerCount = 3,
 			reedsCount = 4,
 			mushroomCount = 1,
@@ -1299,6 +1318,75 @@ function main()
 				{	mob = "chicken",	weight = 12, min = 1, max = 3,	},
 				{	mob = "sheep",	weight = 1, min = 1, max = 3,	},
 			}
+		}
+	)
+	local ashfalls = registerBiome
+	(
+		"ashfalls",
+		{
+			name = "Ash Falls",
+			isOverworldBiome = true,
+			grassColor = 0xB0A0A9,
+			foliageColor = 0xBDA2B6,
+			waterColor = 0x3B1FC2,
+			skyColor = 0xBCA5E8,
+			snow = true,
+			rain = true,
+			temperature = 1,
+			downfall = .375,
+			size = 256,
+			scale = 0.55,
+			frequency = 5,
+			depth = 0.5,
+			grassCount = 6,
+			flowerCount = 0,
+			reedsCount = 0,
+			mushroomCount = 0,
+			waterlilyCount = 0,
+			sandCount = 0,
+			clayCount = 0,
+			gravelCount = 0,
+			deadBushCount = 5,
+			surface = "minecraft:grass_block",
+			filler = "minecraft:dirt",
+			tallGrass = "minecraft:tallgrass",
+			mobSpawns = 
+			{
+				{	mob = "skeleton",	weight = 16, min = 1, max = 3,	},
+				{	mob = "enderman",	weight = 10, min = 1, max = 2,	},
+				{	mob = "chicken",	weight = 8, min = 1, max = 2,	},
+			}
+		}
+	)
+	local evergreenhills = registerBiome
+	(
+		"evergreenhills",
+		{
+			name = "Evergreen Hills",
+			isOverworldBiome = true,
+			grassColor = 0x44B25C,
+			foliageColor = 0x37B86B,
+			waterColor = 0x3D7BD9,
+			skyColor = 0xA2C9E8,
+			snow = false,
+			rain = true,
+			temperature = .967,
+			downfall = .535,
+			size = 256,
+			scale = 1.8,
+			frequency = 4,
+			depth = 0.5,
+			grassCount = 4,
+			flowerCount = 8,
+			reedsCount = 1,
+			mushroomCount = 3,
+			waterlilyCount = 0,
+			sandCount = 5,
+			clayCount = 5,
+			gravelCount = 5,
+			surface = "minecraft:grass_block",
+			filler = "minecraft:dirt",
+			tallGrass = "minecraft:tallgrass",
 		}
 	)
 	local borderworld_biome = registerBiome

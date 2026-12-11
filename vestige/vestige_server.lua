@@ -44,10 +44,11 @@ function main()
 			place = function(world)
 				local solidshard = world:block("vestige:solidshard")
 				local size = world:randomInt(3, 5)
+				local sizeSQ = size * size
 				for worldY = -size, size do
 					for worldX = -size, size do
 						for worldZ = -size, size do
-							if size * size > (worldX * worldX + worldZ * worldZ + worldY * worldY) then
+							if sizeSQ > (worldX * worldX + worldZ * worldZ + worldY * worldY) then
 								if world:randomInt(0, 2) == 2 then
 								world:set(worldX, worldY - size, worldZ, solidshard)
 								end
@@ -243,6 +244,27 @@ function main()
 				else
 					world:set(0, -1, 0, green_apple_leaves)
 				end
+			end
+		}
+	)
+	local ft_ash_bush = registerFeature
+	(
+		"ft_ash_bush",
+		{
+			biomes = {	"vestige:ashfalls"	},
+			dimensions  = {	"minecraft:overworld"	},
+			count = 8,
+			chance = .3,
+			placement = {	mode = "surface",	ground = {	"minecraft:grass_block"	}	},
+			place = function(world)
+				local oak_leaves = world:block("minecraft:oak_leaves")
+				local oak_log = world:block("minecraft:oak_log")
+				world:set(0, 0, 0, oak_log)
+				world:set(1, 0, 0, oak_leaves)
+				world:set(-1, 0, 0, oak_leaves)
+				world:set(0, 0, 1, oak_leaves)
+				world:set(0, 0, -1, oak_leaves)
+				world:set(0, 1, 0, oak_leaves)
 			end
 		}
 	)
@@ -541,7 +563,30 @@ function main()
 			leaves = "minecraft:oak_leaves",
 		}
 	)
-	
+	registerTreeFeature
+	(
+		"ft_evergreenhills_tree",
+		"oak",
+		{
+			biome = "vestige:evergreenhills",
+			count = 1,
+			height = 5,
+			trunk = "minecraft:oak_log",
+			leaves = "minecraft:oak_leaves",
+		}
+	)
+	registerTreeFeature
+	(
+		"ft_ash_tree",
+		"spruce",
+		{
+			biome = "vestige:ashfalls",
+			count = 2,
+			height = 8,
+			trunk = "minecraft:oak_log",
+			leaves = "minecraft:oak_leaves",
+		}
+	)
 	registerEvent
 	(
 		"ItemCompleteUseEvent", function(event)

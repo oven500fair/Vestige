@@ -1,6 +1,6 @@
 {
 	"name":	"Vestige",
-	"version":	"0.0.46",
+	"version":	"1.0",
 	"modId":	"vestige",
 	"clientMain":	"vestige_client.lua",
 	"serverMain":	"vestige_server.lua",
